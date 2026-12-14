@@ -11,7 +11,7 @@ export const SITE = {
   description:
     'Independent interactive cost calculators and verified 2026 pricing benchmarks for LLM APIs, workflow automation (Zapier, Make, n8n), AI coding IDEs, cloud GPUs, and SaaS payment fees.',
   url: 'https://stackcost-dev.pages.dev',
-  email: 'hello@stackcost.dev',
+  email: 'eragonalcatraz2@gmail.com',
   twitterHandle: '@stackcost_dev',
   lastVerifiedDate: 'December 2026',
   lastVerifiedISO: '2026-12-14',
@@ -48,7 +48,7 @@ export const MONETIZATION = {
     btcAddress: 'bc1qqzjtypcj4mf0j0yrmm4h2ekqm2a40e2uk9lg3a',
     lightningAddress: '',
     usdtTrc20Address: '',
-    sponsorEmail: 'sponsors@stackcost.dev',
+    sponsorEmail: 'eragonalcatraz2@gmail.com',
     monthlySponsorPriceUsd: 250,
   },
 
