@@ -45,8 +45,8 @@ export const MONETIZATION = {
    */
   cryptoSupport: {
     enabled: true,
-    btcAddress: 'bc1q-replace-with-your-btc-address-before-deploy',
-    lightningAddress: 'tips@stackcost.dev',
+    btcAddress: 'bc1qqzjtypcj4mf0j0yrmm4h2ekqm2a40e2uk9lg3a',
+    lightningAddress: '',
     usdtTrc20Address: '',
     sponsorEmail: 'sponsors@stackcost.dev',
     monthlySponsorPriceUsd: 250,
