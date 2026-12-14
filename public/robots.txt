@@ -1,5 +1,32 @@
 User-agent: *
 Allow: /
 
-# Update sitemap URL after connecting your custom domain
+# Explicitly welcome AI search, retrieval, and coding agents
+User-agent: GPTBot
+Allow: /
+
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: anthropic-ai
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+User-agent: Applebot-Extended
+Allow: /
+
+# Machine-readable manifests & sitemap
+# Agent Summary: https://stackcost-dev.pages.dev/llms.txt
+# Agent Pricing API: https://stackcost-dev.pages.dev/api/v1/pricing.json
 Sitemap: https://stackcost-dev.pages.dev/sitemap-index.xml

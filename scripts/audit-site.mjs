@@ -114,13 +114,17 @@ for (const file of htmlFiles) {
     if (
       rawTarget.startsWith('/_astro/') ||
       rawTarget.startsWith('/images/') ||
+      rawTarget.startsWith('/api/') ||
+      rawTarget.startsWith('/.well-known/') ||
+      rawTarget === '/llms.txt' ||
+      rawTarget === '/llms-full.txt' ||
       rawTarget === '/favicon.svg' ||
       rawTarget === '/robots.txt' ||
       rawTarget.endsWith('.xml')
     ) {
       const assetPath = path.join(distDir, rawTarget.replace(/^\//, ''));
       if (!fs.existsSync(assetPath)) {
-        errors.push(`[${rel}] Broken static asset link: ${rawTarget}`);
+        errors.push(`[${rel}] Broken static asset/API link: ${rawTarget}`);
       }
       continue;
     }
@@ -132,10 +136,26 @@ for (const file of htmlFiles) {
   }
 }
 
-// 7. Sitemap & robots.txt check
-for (const reqFile of ['robots.txt', 'sitemap-index.xml', 'sitemap-0.xml', 'favicon.svg']) {
-  if (!fs.existsSync(path.join(distDir, reqFile))) {
-    errors.push(`Missing required root file in dist/: ${reqFile}`);
+// 7. Sitemap, robots.txt & Agent GEO endpoints check
+for (const reqFile of [
+  'robots.txt',
+  'sitemap-index.xml',
+  'sitemap-0.xml',
+  'favicon.svg',
+  'llms.txt',
+  'llms-full.txt',
+  'api/v1/pricing.json',
+  '.well-known/agent.json',
+]) {
+  const fullReq = path.join(distDir, reqFile);
+  if (!fs.existsSync(fullReq)) {
+    errors.push(`Missing required root/agent file in dist/: ${reqFile}`);
+  } else if (reqFile.endsWith('.json')) {
+    try {
+      JSON.parse(fs.readFileSync(fullReq, 'utf8'));
+    } catch (e) {
+      errors.push(`Invalid JSON in ${reqFile}: ${e.message}`);
+    }
   }
 }
 

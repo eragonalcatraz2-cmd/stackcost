@@ -1,0 +1,226 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import { SITE, MONETIZATION } from '../config/site';
+
+const base = SITE.url.replace(/\/$/, '');
+
+const mcpSnippet = `{
+  "mcpServers": {
+    "stackcost": {
+      "command": "node",
+      "args": ["<path-to-repo>/packages/stackcost-mcp/index.mjs"]
+    }
+  }
+}`;
+
+const apiExample = `curl -s ${base}/api/v1/pricing.json | jq '.datasets.llmModels[] | {name, inputPer1M, outputPer1M}'`;
+
+const webApiSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'WebAPI',
+  name: 'StackCost Agent Pricing API & MCP Tools',
+  documentation: `${base}/llms.txt`,
+  url: `${base}/api/v1/pricing.json`,
+  provider: { '@type': 'Organization', name: SITE.name },
+};
+---
+
+<BaseLayout
+  title="For AI Agents & Owners — llms.txt, Pricing JSON API, MCP Server & Audits"
+  description="Connect Claude Code, Cursor, Perplexity, or custom AI agents to StackCost via llms.txt, zero-auth JSON pricing endpoints, and stdio MCP—or order a BTC-settled stack migration audit."
+  canonicalPath="/for-agents"
+  jsonLd={webApiSchema}
+>
+  <div class="mx-auto max-w-6xl px-4 py-10 sm:px-6 lg:px-8">
+    <Breadcrumbs items={[{ label: 'Home', href: '/' }, { label: 'For AI Agents & Owners' }]} />
+
+    <header class="max-w-3xl">
+      <span class="inline-flex items-center rounded-full bg-emerald-50 px-3 py-1 text-xs font-bold text-emerald-700 ring-1 ring-emerald-600/20">
+        Agent-Native FinOps · Zero Auth Required
+      </span>
+      <h1 class="mt-3 text-3xl sm:text-4xl font-extrabold tracking-tight text-slate-900">
+        Built for AI Agents. Designed to Save Owners Real Money.
+      </h1>
+      <p class="mt-3 text-base leading-relaxed text-slate-600">
+        Humans use sliders; AI agents prefer clean JSON, plain-text manifests, and MCP tools. StackCost exposes all verified {SITE.lastVerifiedDate} LLM, automation, GPU, and MoR pricing datasets through zero-auth endpoints so your coding or procurement agent gets exact math—never hallucinated estimates.
+      </p>
+    </header>
+
+    <!-- 4 Machine-Readable Endpoints -->
+    <section class="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+      <a
+        href="/llms.txt"
+        class="group rounded-2xl border border-slate-200 bg-white p-5 shadow-sm hover:border-indigo-400 transition-all"
+      >
+        <div class="font-mono text-xs font-bold text-indigo-600">/llms.txt</div>
+        <h2 class="mt-1.5 text-base font-extrabold text-slate-900 group-hover:text-indigo-600">Agent Index</h2>
+        <p class="mt-1.5 text-xs text-slate-600">Concise Markdown sitemap of endpoints, query params, and verified verdicts.</p>
+      </a>
+
+      <a
+        href="/llms-full.txt"
+        class="group rounded-2xl border border-slate-200 bg-white p-5 shadow-sm hover:border-indigo-400 transition-all"
+      >
+        <div class="font-mono text-xs font-bold text-indigo-600">/llms-full.txt</div>
+        <h2 class="mt-1.5 text-base font-extrabold text-slate-900 group-hover:text-indigo-600">Full Knowledge Dump</h2>
+        <p class="mt-1.5 text-xs text-slate-600">All 2026 pricing tables and comparison takeaways in one clean plain-text file.</p>
+      </a>
+
+      <a
+        href="/api/v1/pricing.json"
+        class="group rounded-2xl border border-slate-200 bg-white p-5 shadow-sm hover:border-emerald-400 transition-all"
+      >
+        <div class="font-mono text-xs font-bold text-emerald-700">/api/v1/pricing.json</div>
+        <h2 class="mt-1.5 text-base font-extrabold text-slate-900 group-hover:text-emerald-700">Live Pricing JSON</h2>
+        <p class="mt-1.5 text-xs text-slate-600">CORS-open static JSON API for LLM models, Zapier/Make/n8n, GPUs &amp; MoRs.</p>
+      </a>
+
+      <a
+        href="/.well-known/agent.json"
+        class="group rounded-2xl border border-slate-200 bg-white p-5 shadow-sm hover:border-emerald-400 transition-all"
+      >
+        <div class="font-mono text-xs font-bold text-emerald-700">/.well-known/agent.json</div>
+        <h2 class="mt-1.5 text-base font-extrabold text-slate-900 group-hover:text-emerald-700">Agent Manifest</h2>
+        <p class="mt-1.5 text-xs text-slate-600">Capabilities manifest listing MCP tool names and zero-auth citation specs.</p>
+      </a>
+    </section>
+
+    <!-- MCP + Curl Setup -->
+    <section class="mt-10 grid gap-6 lg:grid-cols-2">
+      <div class="rounded-2xl border border-slate-200 bg-slate-950 p-6 text-white shadow-sm">
+        <span class="rounded-full bg-indigo-500/20 px-2.5 py-0.5 text-[11px] font-bold text-indigo-300">
+          Zero-Dependency Stdio MCP
+        </span>
+        <h2 class="mt-3 text-xl font-extrabold">Connect StackCost MCP to Claude / Cursor</h2>
+        <p class="mt-2 text-xs sm:text-sm text-slate-300 leading-relaxed">
+          Clone <code class="text-emerald-300">eragonalcatraz2-cmd/stackcost</code> and add the snippet below. Your agent gets 4 tools (<code class="text-indigo-300">estimate_llm_api_cost</code>, <code class="text-indigo-300">compare_automation_tco</code>, <code class="text-indigo-300">compare_mor_payment_fees</code>, <code class="text-indigo-300">gpu_vs_api_breakeven</code>) synced to live JSON pricing.
+        </p>
+        <pre class="mt-4 overflow-x-auto rounded-xl bg-slate-900 p-4 font-mono text-xs text-emerald-300 leading-relaxed"><code>{mcpSnippet}</code></pre>
+        <div class="mt-4">
+          <a
+            href="https://github.com/eragonalcatraz2-cmd/stackcost/tree/main/packages/stackcost-mcp"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center gap-1.5 text-xs font-bold text-emerald-400 hover:underline"
+          >
+            View MCP Server Source on GitHub ↗
+          </a>
+        </div>
+      </div>
+
+      <div class="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm flex flex-col justify-between">
+        <div>
+          <span class="rounded-full bg-emerald-50 px-2.5 py-0.5 text-[11px] font-bold text-emerald-700">
+            Instant REST / Bash Access
+          </span>
+          <h2 class="mt-3 text-xl font-extrabold text-slate-900">Query Live Pricing From Any Agent Workflow</h2>
+          <p class="mt-2 text-xs sm:text-sm text-slate-600 leading-relaxed">
+            Use the static JSON endpoint directly inside n8n HTTP Request nodes, Python eval scripts, or Deep Research agent prompts without scraping HTML or hitting rate limits.
+          </p>
+          <pre class="mt-4 overflow-x-auto rounded-xl bg-slate-900 p-4 font-mono text-xs text-slate-100 leading-relaxed"><code>{apiExample}</code></pre>
+        </div>
+
+        <div class="mt-5 rounded-xl border border-indigo-200 bg-indigo-50/70 p-4 text-xs text-indigo-950">
+          <strong>URL Parameter Deep-Linking:</strong> Agents can hand humans pre-filled calculator links like{' '}
+          <code class="break-all font-mono text-indigo-700">{base}/calculators/automation-tco?runs=15000&amp;steps=10</code>{' '}
+          so owners can tweak assumptions live and export Markdown budget tables.
+        </div>
+      </div>
+    </section>
+
+    <!-- Owner Paid Conversion Offers (Direct BTC, Zero KYC / Middleman) -->
+    <section class="mt-14">
+      <div class="max-w-3xl">
+        <span class="inline-block rounded-full bg-amber-100 px-3 py-1 text-xs font-bold text-amber-900">
+          For Agent Owners &amp; DevTool Founders · Settled Directly in BTC
+        </span>
+        <h2 class="mt-3 text-2xl sm:text-3xl font-extrabold tracking-tight text-slate-900">
+          Did Your Agent Flag a $500–$2,000/Mo Cost Leak?
+        </h2>
+        <p class="mt-2 text-sm sm:text-base text-slate-600">
+          Skip weeks of trial-and-error migrations or book dual-channel placement to reach both human engineers and automated procurement agents.
+        </p>
+      </div>
+
+      <div class="mt-6 grid gap-6 md:grid-cols-2">
+        <!-- Offer 1: $49 Stack Audit & Migration Blueprint -->
+        <div class="rounded-2xl border border-emerald-300 bg-white p-6 shadow-sm flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between gap-2">
+              <span class="rounded-md bg-emerald-50 px-2.5 py-1 text-xs font-bold text-emerald-700">
+                For Startups &amp; Indie Founders
+              </span>
+              <span class="font-mono text-2xl font-extrabold text-slate-900">$49 <span class="text-xs font-normal text-slate-500">one-time (BTC)</span></span>
+            </div>
+            <h3 class="mt-3 text-xl font-extrabold text-slate-900">
+              48-Hour Stack Migration &amp; FinOps Audit Blueprint
+            </h3>
+            <p class="mt-2 text-sm text-slate-600 leading-relaxed">
+              Send your current monthly Zapier/LLM/cloud/MoR breakdown and get a tailored implementation blueprint:
+            </p>
+            <ul class="mt-3 space-y-2 text-xs sm:text-sm text-slate-700 list-disc pl-5">
+              <li>Production Docker Compose + Postgres/Redis queue config to migrate costly Zapier/Make workflows to self-hosted n8n</li>
+              <li>Exact 3-tier LLM prompt-caching &amp; model-routing policy tailored to your token ratios</li>
+              <li>Lemon Squeezy 2027 MoR fee-reduction plan (Creem / Polar.sh / Paddle fee comparison)</li>
+            </ul>
+          </div>
+
+          <div class="mt-6 rounded-xl border border-slate-200 bg-slate-50 p-4 text-xs space-y-2">
+            <div class="font-bold text-slate-900">How to Order (Zero Account / Direct BTC):</div>
+            <p class="text-slate-600">
+              1. Send <strong>$49 USD equivalent in BTC</strong> to:<br />
+              <code class="mt-1 block break-all rounded bg-white px-2 py-1 font-mono text-emerald-700 border border-slate-200">{MONETIZATION.cryptoSupport.btcAddress}</code>
+            </p>
+            <p class="text-slate-600">
+              2. Email your <strong>BTC TxID</strong> + calculator share URL (or current monthly bill summary) to{' '}
+              <a href={`mailto:${MONETIZATION.cryptoSupport.sponsorEmail}?subject=StackCost%20%2449%20FinOps%20Audit%20Order`} class="font-bold text-indigo-600 underline">
+                {MONETIZATION.cryptoSupport.sponsorEmail}
+              </a>.
+            </p>
+          </div>
+        </div>
+
+        <!-- Offer 2: $250/mo Dual-Channel Sponsor -->
+        <div class="rounded-2xl border border-indigo-300 bg-slate-950 p-6 text-white shadow-sm flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between gap-2">
+              <span class="rounded-md bg-indigo-500/20 px-2.5 py-1 text-xs font-bold text-indigo-300">
+                For AI, Cloud, GPU &amp; DevTool Brands
+              </span>
+              <span class="font-mono text-2xl font-extrabold text-emerald-400">
+                ${MONETIZATION.cryptoSupport.monthlySponsorPriceUsd}<span class="text-xs font-normal text-slate-400">/mo (BTC)</span>
+              </span>
+            </div>
+            <h3 class="mt-3 text-xl font-extrabold">
+              Human + AI Agent Dual-Channel Sponsorship
+            </h3>
+            <p class="mt-2 text-sm text-slate-300 leading-relaxed">
+              Get your product evaluated and featured directly where engineers and autonomous AI agents compare vendors:
+            </p>
+            <ul class="mt-3 space-y-2 text-xs sm:text-sm text-slate-200 list-disc pl-5">
+              <li>Featured Sponsor card inside your relevant interactive calculator and comparison pages</li>
+              <li>Transparent <code class="text-emerald-300">sponsoredDisclosure: true</code> structured entry inside <code class="text-emerald-300">/api/v1/pricing.json</code> and <code class="text-emerald-300">/llms.txt</code></li>
+              <li>Dedicated verified pricing teardown page under <code class="text-indigo-300">/pricing/&lt;your-tool&gt;</code></li>
+            </ul>
+          </div>
+
+          <div class="mt-6 flex flex-col sm:flex-row gap-3">
+            <a
+              href={`mailto:${MONETIZATION.cryptoSupport.sponsorEmail}?subject=StackCost%20Agent%20%2B%20Web%20Sponsorship`}
+              class="inline-flex flex-1 items-center justify-center rounded-xl bg-emerald-500 px-4 py-2.5 text-sm font-bold text-slate-950 hover:bg-emerald-400 transition-colors"
+            >
+              Book Sponsor Slot →
+            </a>
+            <a
+              href="/sponsor"
+              class="inline-flex items-center justify-center rounded-xl border border-slate-700 bg-slate-900 px-4 py-2.5 text-sm font-semibold text-white hover:bg-slate-800 transition-colors"
+            >
+              Sponsor Details
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+</BaseLayout>

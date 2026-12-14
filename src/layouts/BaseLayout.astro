@@ -59,6 +59,8 @@ const schemas = Array.isArray(jsonLd)
     <meta name="description" content={description} />
     <link rel="canonical" href={canonicalUrl} />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="alternate" type="text/plain" title="LLM Context (llms.txt)" href="/llms.txt" />
+    <link rel="alternate" type="application/json" title="StackCost Pricing JSON API" href="/api/v1/pricing.json" />
     {noIndex && <meta name="robots" content="noindex, nofollow" />}
 
     <!-- Open Graph / Social -->

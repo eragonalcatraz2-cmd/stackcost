@@ -1,0 +1,15 @@
+{
+  "name": "stackcost-mcp",
+  "version": "1.0.0",
+  "description": "Zero-dependency MCP server giving AI coding and FinOps agents live 2026 cost calculations for LLM APIs, Zapier/Make/n8n, Cloud GPUs, and Merchant of Record fees.",
+  "type": "module",
+  "bin": {
+    "stackcost-mcp": "./index.mjs"
+  },
+  "license": "MIT",
+  "homepage": "https://stackcost-dev.pages.dev/for-agents",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/eragonalcatraz2-cmd/stackcost"
+  }
+}

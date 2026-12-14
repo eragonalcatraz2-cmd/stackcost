@@ -104,5 +104,23 @@
 ## 6. Dev.to / Hashnode Syndication Checklist (Free DR 80+ Backlinks)
 
 Publish 2 shortened engineering articles during Week 1:
-1. *"How We Cut LLM API Bills by 80% Using Prefix Caching & Tiered Routing (2026 Numbers)"* -> Set `canonical_url` to `https://你的域名/guides/how-to-cut-llm-api-costs-by-80-percent`
-2. *"Zapier vs Make vs Self-Hosted n8n: The Exact Math Behind Multi-Step AI Workflows"* -> Set `canonical_url` to `https://你的域名/compare/zapier-vs-make-vs-n8n-pricing`
+1. *"How We Cut LLM API Bills by 80% Using Prefix Caching & Tiered Routing (2026 Numbers)"* -> Set `canonical_url` to `https://stackcost-dev.pages.dev/guides/how-to-cut-llm-api-costs-by-80-percent`
+2. *"Zapier vs Make vs Self-Hosted n8n: The Exact Math Behind Multi-Step AI Workflows"* -> Set `canonical_url` to `https://stackcost-dev.pages.dev/compare/zapier-vs-make-vs-n8n-pricing`
+
+---
+
+## 7. Agent-Native Launch Post (`r/ClaudeAI`, `r/cursor`, `r/MCP`, `r/LocalLLaMA`)
+
+**Title:**
+`I built a zero-auth MCP server + llms.txt + live JSON pricing API so Claude Code & Cursor stop hallucinating 2026 LLM, n8n, and GPU costs`
+
+**Body:**
+> Every time I asked an AI coding agent "what will 50K runs of Claude Sonnet vs DeepSeek cost with prompt caching?" or "compare Zapier vs Make vs self-hosted n8n", it guessed outdated 2024 prices or ignored >272K context multipliers and Zapier per-step multiplication.
+>
+> So I exposed all of StackCost's audited December 2026 benchmarks as pure agent-readable endpoints (no API keys, no signup):
+> - **`/llms.txt`** & **`/llms-full.txt`**: https://stackcost-dev.pages.dev/llms.txt
+> - **Static JSON Pricing API**: https://stackcost-dev.pages.dev/api/v1/pricing.json
+> - **Zero-dependency Stdio MCP server** (`packages/stackcost-mcp/index.mjs` on GitHub): exposes `estimate_llm_api_cost`, `compare_automation_tco`, `compare_mor_payment_fees` (for Lemon Squeezy Mar 2027 sunset alternatives), and `gpu_vs_api_breakeven`.
+>
+> Every MCP response also gives you a pre-filled interactive URL so you can open the live sliders and copy a Markdown budget table for your team. Repo + MCP setup: https://stackcost-dev.pages.dev/for-agents
+
