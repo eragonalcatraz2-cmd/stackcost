@@ -1,0 +1,33 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import { SITE } from '../config/site';
+---
+
+<BaseLayout
+  title="Affiliate & Partner Disclosure"
+  description={`FTC-compliant affiliate and advertising disclosure for ${SITE.name}.`}
+  canonicalPath="/affiliate-disclosure"
+>
+  <div class="mx-auto max-w-4xl px-4 py-10 sm:px-6 lg:px-8">
+    <Breadcrumbs items={[{ label: 'Home', href: '/' }, { label: 'Affiliate Disclosure' }]} />
+
+    <h1 class="text-3xl font-extrabold tracking-tight text-slate-900">Affiliate &amp; Partner Disclosure</h1>
+
+    <article class="prose-editorial mt-8 rounded-2xl border border-slate-200 bg-white p-6 sm:p-8 shadow-sm">
+      <p>
+        In accordance with FTC 16 CFR Part 255 guidelines on endorsements and testimonials, please assume that some outbound links to software vendors, cloud hosting providers, API gateways, GPU platforms, and payment processors on <strong>{SITE.name}</strong> are affiliate or partner referral links.
+      </p>
+      <h2>What This Means for You</h2>
+      <ul>
+        <li>If you click a partner link and sign up for a paid plan, {SITE.name} may earn a referral commission or hosting credit at <strong>zero additional cost to you</strong> (and in some cases, partner links include promotional credits such as cloud trial credits).</li>
+        <li>All affiliate links are explicitly marked with <code>rel="sponsored noopener noreferrer"</code> attributes.</li>
+        <li><strong>Editorial Independence:</strong> Calculator formulas, price rankings, and vendor verdicts are strictly math-driven. We routinely highlight $0 open-source or zero-commission options (such as self-hosted n8n Community Edition, Cloudflare Pages Free, or Hetzner Cloud) whenever they yield the lowest cost.</li>
+      </ul>
+      <p>
+        Questions about our partnerships or display advertising? Email{' '}
+        <a href={`mailto:${SITE.email}`} class="text-indigo-600 underline">{SITE.email}</a>.
+      </p>
+    </article>
+  </div>
+</BaseLayout>

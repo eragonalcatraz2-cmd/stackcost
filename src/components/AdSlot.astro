@@ -1,0 +1,60 @@
+---
+/**
+ * Clean Dual-Mode Ad Slot (Google AdSense + A-ADS Bitcoin Fallback)
+ * -----------------------------------------------------------------
+ * Renders NOTHING (zero empty boxes, zero layout shift) until you paste either:
+ *   - `MONETIZATION.adsenseClientId` + slot ID (Google AdSense USD SWIFT to China bank)
+ *   - `MONETIZATION.aAdsUnitId` (A-ADS instant BTC-paying tech banner while waiting for AdSense)
+ */
+import { MONETIZATION } from '../config/site';
+
+export interface Props {
+  placement: 'topLeaderboard' | 'inArticle' | 'sidebar' | 'belowCalculator';
+  className?: string;
+}
+
+const { placement, className = '' } = Astro.props;
+const adsenseClient = MONETIZATION.adsenseClientId;
+const adsenseSlot = MONETIZATION.adsenseSlots[placement];
+const aAdsUnitId = MONETIZATION.aAdsUnitId;
+---
+
+{adsenseClient && adsenseSlot ? (
+  <aside
+    aria-label="Advertisement"
+    class={`my-6 overflow-hidden rounded-xl border border-slate-200/80 bg-white p-3 text-center ${className}`}
+  >
+    <span class="mb-1.5 block text-[10px] font-mono uppercase tracking-widest text-slate-400">
+      Advertisement
+    </span>
+    <ins
+      class="adsbygoogle"
+      style="display:block"
+      data-ad-client={adsenseClient}
+      data-ad-slot={adsenseSlot}
+      data-ad-format="auto"
+      data-full-width-responsive="true"
+    />
+    <script is:inline>
+      try {
+        (window.adsbygoogle = window.adsbygoogle || []).push({});
+      } catch (e) {}
+    </script>
+  </aside>
+) : aAdsUnitId ? (
+  <aside
+    aria-label="Sponsored Tech Banner"
+    class={`my-6 overflow-hidden rounded-xl border border-slate-200/80 bg-slate-50 p-3 text-center ${className}`}
+  >
+    <span class="mb-1.5 block text-[10px] font-mono uppercase tracking-widest text-slate-400">
+      Sponsor · Crypto-Supported
+    </span>
+    <iframe
+      data-aa={aAdsUnitId}
+      src={`https://ad.a-ads.com/${aAdsUnitId}?size=728x90`}
+      style="width:100%; max-width:728px; height:90px; border:0px; padding:0; overflow:hidden; background-color:transparent; margin:0 auto; display:block;"
+      loading="lazy"
+      title="Sponsored Banner"
+    />
+  </aside>
+) : null}

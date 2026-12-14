@@ -1,0 +1,96 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import CloudGpuCalculator from '../../components/calculators/CloudGpuCalculator';
+import AdSlot from '../../components/AdSlot.astro';
+import FAQSection from '../../components/FAQSection.astro';
+import RelatedLinks from '../../components/RelatedLinks.astro';
+import { SITE } from '../../config/site';
+
+const appSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'WebApplication',
+  name: 'Cloud GPU Cost & Self-Host vs LLM API Breakeven Calculator (2026)',
+  url: `${SITE.url}/calculators/cloud-gpu-cost`,
+  applicationCategory: 'DeveloperApplication',
+  operatingSystem: 'All',
+  offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+};
+
+const faqs = [
+  {
+    question: 'When does self-hosting an open-weight LLM on an H100 become cheaper than calling an API?',
+    answer:
+      'A 24/7 H100 on RunPod Secure Cloud (~$2.99/hr) costs roughly $2,183/month. Against a $10/1M output API (like Claude Sonnet 5.5 or GPT-6.1 Sol), self-hosting breaks even around ~218M output tokens per month. Against budget APIs like DeepSeek V4.1-Flash ($0.60–$1.20/1M), dedicated GPUs rarely beat API economics unless you require strict private data isolation.',
+  },
+  {
+    question: 'Is Serverless GPU (Modal / RunPod Serverless) cheaper than dedicated GPU Pods?',
+    answer:
+      'Serverless GPUs charge a higher active hourly rate ($3.95–$4.55/hr for H100 vs $1.99–$2.99/hr dedicated), but scale to zero during idle time. Whenever your GPU is actively processing inference less than ~55% of the day, scale-to-zero Serverless wins decisively.',
+  },
+  {
+    question: 'What is the difference between Vast.ai, RunPod Community, and Lambda Labs?',
+    answer:
+      'Vast.ai and RunPod Community connect you to decentralized independent hosts for the lowest spot prices (RTX 4090 ~$0.27–$0.46/hr, H100 ~$1.73–$2.53/hr) with variable reliability. RunPod Secure Cloud and Lambda Labs run dedicated Tier-3/4 datacenters with predictable SLAs and zero hidden egress fees.',
+  },
+];
+---
+
+<BaseLayout
+  title="Cloud GPU Cost Calculator 2026 — RunPod, Modal, Lambda, Vast.ai & API Breakeven"
+  description="Compare hourly and monthly RTX 4090, A100 80GB, and H100 80GB costs across RunPod, Modal, Lambda Labs, and Vast.ai, and calculate self-hosted vLLM vs LLM API breakeven."
+  canonicalPath="/calculators/cloud-gpu-cost"
+  ogImage="/images/og-llm.jpg"
+  jsonLd={appSchema}
+>
+  <div class="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
+    <Breadcrumbs
+      items={[
+        { label: 'Home', href: '/' },
+        { label: 'Calculators', href: '/calculators' },
+        { label: 'Cloud GPU & Breakeven' },
+      ]}
+    />
+
+    <div class="mb-7 max-w-3xl">
+      <span class="rounded-full bg-emerald-50 px-2.5 py-0.5 text-xs font-bold text-emerald-700 ring-1 ring-emerald-600/20">
+        Verified {SITE.lastVerifiedDate} Hourly Rates
+      </span>
+      <h1 class="mt-2.5 text-3xl sm:text-4xl font-extrabold tracking-tight text-slate-900">
+        Cloud GPU Pricing &amp; Self-Host vs. API Breakeven Calculator
+      </h1>
+      <p class="mt-2.5 text-sm sm:text-base leading-relaxed text-slate-600">
+        Benchmark RunPod, Modal Serverless, Lambda Labs, and Vast.ai for fine-tuning and inference—or switch to the Breakeven tab to see the exact monthly token threshold where self-hosted vLLM beats commercial LLM APIs.
+      </p>
+    </div>
+
+    <CloudGpuCalculator client:load />
+
+    <AdSlot placement="belowCalculator" />
+
+    <FAQSection faqs={faqs} />
+
+    <RelatedLinks
+      links={[
+        {
+          href: '/compare/runpod-vs-lambda-vs-modal-vs-vast-ai-gpu-pricing',
+          badge: 'Comparison',
+          title: 'RunPod vs Lambda vs Modal vs Vast.ai Pricing (2026)',
+          description: 'Reliability, cold starts, egress fees, and exact hourly rates for RTX 4090, A100, and H100.',
+        },
+        {
+          href: '/compare/self-hosting-llm-vs-api-breakeven-cost',
+          badge: 'Economics',
+          title: 'Self-Hosting Open-Weight LLMs vs API: Complete Math',
+          description: 'Throughput benchmarks, utilization penalties, and hidden MLOps costs.',
+        },
+        {
+          href: '/guides/cheapest-gpu-cloud-for-ai-inference-and-fine-tuning',
+          badge: 'Buyer Guide',
+          title: 'Cheapest Cloud GPU Providers for Fine-Tuning & Inference',
+          description: 'How to pick between spot P2P GPUs, managed pods, and scale-to-zero serverless endpoints.',
+        },
+      ]}
+    />
+  </div>
+</BaseLayout>

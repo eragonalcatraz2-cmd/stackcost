@@ -1,0 +1,96 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import SaasStackMorCalculator from '../../components/calculators/SaasStackMorCalculator';
+import AdSlot from '../../components/AdSlot.astro';
+import FAQSection from '../../components/FAQSection.astro';
+import RelatedLinks from '../../components/RelatedLinks.astro';
+import { SITE } from '../../config/site';
+
+const appSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'WebApplication',
+  name: 'SaaS Infrastructure & Merchant of Record Fee Calculator (2026)',
+  url: `${SITE.url}/calculators/saas-infra-mor-fees`,
+  applicationCategory: 'FinanceApplication',
+  operatingSystem: 'All',
+  offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+};
+
+const faqs = [
+  {
+    question: 'Why are indie founders migrating off Lemon Squeezy in late 2026?',
+    answer:
+      'Lemon Squeezy announced a wind-down of its standalone platform with payment processing scheduled to end March 31, 2027, nudging merchants toward Stripe Managed Payments (6.4% + $0.30 US baseline). Founders seeking lower MoR fees are actively comparing Creem (3.9% + $0.40), Polar.sh (3.8% + $0.40 on Pro), and Paddle (5% + $0.50).',
+  },
+  {
+    question: 'At what monthly revenue does Polar.sh Pro beat Polar Starter?',
+    answer:
+      'Polar Starter is $0/month at 5% + $0.50 per transaction, while Polar Pro is $20/month at 3.8% + $0.40 per transaction. On typical SaaS plans, Polar Pro breaks even around $1,379/month in gross sales and saves 1.2%+ on every dollar above that.',
+  },
+  {
+    question: 'When should I switch from Vercel Pro + Supabase Pro to Cloudflare or Hetzner?',
+    answer:
+      'Vercel Pro ($20/seat with 1 TB transfer) and Supabase Pro ($25/org with 250 GB egress) offer top DX for small teams. Once your team exceeds 4–5 seats or your bandwidth passes 1–2 TB/month, Cloudflare Pages/Workers ($0 egress) or a €5.49–€19.50 Hetzner VPS running Coolify can slash hosting bills by 70%–90%.',
+  },
+];
+---
+
+<BaseLayout
+  title="SaaS MoR Payment Fees & Infra Cost Calculator 2026 — Stripe, Polar, Paddle, Creem"
+  description="Compare exact effective payment fees across Stripe, Stripe Managed Payments, Creem, Polar.sh, Paddle, and Lemon Squeezy—plus estimate Cloudflare, Vercel, Supabase, and Neon costs."
+  canonicalPath="/calculators/saas-infra-mor-fees"
+  ogImage="/images/og-infra.jpg"
+  jsonLd={appSchema}
+>
+  <div class="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
+    <Breadcrumbs
+      items={[
+        { label: 'Home', href: '/' },
+        { label: 'Calculators', href: '/calculators' },
+        { label: 'SaaS Infra & MoR Fees' },
+      ]}
+    />
+
+    <div class="mb-7 max-w-3xl">
+      <span class="rounded-full bg-emerald-50 px-2.5 py-0.5 text-xs font-bold text-emerald-700 ring-1 ring-emerald-600/20">
+        Updated for Lemon Squeezy 2027 Migration
+      </span>
+      <h1 class="mt-2.5 text-3xl sm:text-4xl font-extrabold tracking-tight text-slate-900">
+        SaaS Merchant of Record (MoR) Fees &amp; Infrastructure Calculator
+      </h1>
+      <p class="mt-2.5 text-sm sm:text-base leading-relaxed text-slate-600">
+        Model your true effective payment take rate—including fixed-fee compression on low-ticket plans, cross-border surcharges, and global VAT compliance—alongside your monthly frontend and Postgres hosting stack.
+      </p>
+    </div>
+
+    <SaasStackMorCalculator client:load />
+
+    <AdSlot placement="belowCalculator" />
+
+    <FAQSection faqs={faqs} />
+
+    <RelatedLinks
+      links={[
+        {
+          href: '/compare/stripe-vs-lemon-squeezy-vs-paddle-fees',
+          badge: 'Migration Guide',
+          title: 'Stripe Managed vs Paddle vs Polar vs Creem (Lemon Squeezy Alts)',
+          description: 'Complete fee table and payout comparison ahead of the March 31, 2027 Lemon Squeezy sunset.',
+        },
+        {
+          href: '/compare/vercel-vs-cloudflare-pages-vs-netlify-pricing',
+          badge: 'Infra Comparison',
+          title: 'Vercel vs Cloudflare Pages vs Self-Hosted VPS Pricing (2026)',
+          description: 'How seat taxes and bandwidth overages scale from 1K to 500K monthly users.',
+        },
+        {
+          href: '/guides/indie-saas-tech-stack-cost-0-to-100k-users',
+          badge: 'Architecture',
+          title: 'Indie SaaS Tech Stack Cost from 0 to 100K Users',
+          description: 'Real monthly bills at 1K, 10K, and 100K MAU across serverless and VPS stacks.',
+        },
+      ]}
+    />
+  </div>
+</BaseLayout>

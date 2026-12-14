@@ -1,0 +1,96 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import AdSlot from '../../components/AdSlot.astro';
+import { SITE } from '../../config/site';
+
+const calculators = [
+  {
+    href: '/calculators/llm-api-cost',
+    badge: 'LLM Tokens & Caching',
+    title: 'LLM API Cost Calculator (2026)',
+    description:
+      'Compare OpenAI GPT-6, Claude 5.5, Google Gemini 4, and DeepSeek V4.1 with prompt caching discounts, 50% Batch API pricing, DeepSeek off-peak windows, and >272K long-context surcharges.',
+    metrics: '12 Frontier & Budget Models · Shareable URL · Markdown Export',
+  },
+  {
+    href: '/calculators/automation-tco',
+    badge: 'Workflow Automation',
+    title: 'Zapier vs Make vs n8n TCO Calculator',
+    description:
+      'Model true billing mechanics: Zapier action tasks vs Make module credits vs n8n full-workflow executions vs self-hosted Docker n8n on Hetzner, Hostinger KVM, or DigitalOcean.',
+    metrics: '4-Way TCO · Multi-Step AI Agent Support · 3-Year Savings',
+  },
+  {
+    href: '/calculators/ai-coding-roi',
+    badge: 'Engineering Teams',
+    title: 'AI Coding IDE Cost & Team ROI Calculator',
+    description:
+      'Compare Cursor (Grok Build), GitHub Copilot AI Credits, Windsurf (Devin Desktop), and Claude Code across individual, team, and power tiers with CFO breakeven minutes per developer.',
+    metrics: '11 Verified Seat Tiers · API Overage Buffer · CFO Report Export',
+  },
+  {
+    href: '/calculators/cloud-gpu-cost',
+    badge: 'AI Infrastructure',
+    title: 'Cloud GPU Pricing & Self-Host vs API Breakeven',
+    description:
+      'Compare RunPod, Modal Serverless, Lambda Labs, and Vast.ai across RTX 4090, A100 80GB, and H100 80GB—plus calculate exact monthly token volume where vLLM beats API calls.',
+    metrics: 'Dedicated vs Scale-to-Zero · vLLM Breakeven Math',
+  },
+  {
+    href: '/calculators/saas-infra-mor-fees',
+    badge: 'SaaS Payments & Infra',
+    title: 'SaaS Infra & Merchant of Record (MoR) Fee Calculator',
+    description:
+      'Compare Stripe Direct, Stripe Managed Payments (6.4%+$0.30), Creem (3.9%+$0.40), Polar.sh tiers, Paddle, and Lemon Squeezy (sunsetting Mar 2027) alongside Cloudflare, Vercel, Supabase, and Neon.',
+    metrics: 'Lemon Squeezy Migration Tool · Egress & Seat Estimator',
+  },
+];
+---
+
+<BaseLayout
+  title="Developer AI & SaaS Cost Calculators (2026)"
+  description="Five free, interactive, formula-verified cost calculators for LLM APIs, workflow automation, AI coding IDEs, cloud GPUs, and SaaS payment MoR fees."
+  canonicalPath="/calculators"
+>
+  <div class="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
+    <Breadcrumbs items={[{ label: 'Home', href: '/' }, { label: 'Calculators' }]} />
+
+    <div class="max-w-3xl">
+      <span class="inline-flex items-center rounded-full bg-indigo-50 px-3 py-1 text-xs font-bold text-indigo-700">
+        Verified {SITE.lastVerifiedDate} Pricing
+      </span>
+      <h1 class="mt-3 text-3xl sm:text-4xl font-extrabold tracking-tight text-slate-900">
+        Interactive Developer Cost Calculators
+      </h1>
+      <p class="mt-3 text-base leading-relaxed text-slate-600">
+        Every calculator runs 100% client-side with zero signup walls, supports shareable URLs for Slack or GitHub issues, and exports clean Markdown tables for architecture RFCs and budget approvals.
+      </p>
+    </div>
+
+    <AdSlot placement="topLeaderboard" />
+
+    <div class="mt-8 grid gap-6 md:grid-cols-2">
+      {calculators.map((c) => (
+        <a
+          href={c.href}
+          class="group flex flex-col justify-between rounded-2xl border border-slate-200 bg-white p-6 shadow-sm transition-all hover:border-indigo-400 hover:shadow-md"
+        >
+          <div>
+            <span class="inline-block rounded-md bg-emerald-50 px-2.5 py-1 text-xs font-bold text-emerald-700">
+              {c.badge}
+            </span>
+            <h2 class="mt-3 text-xl font-extrabold text-slate-900 group-hover:text-indigo-600 transition-colors">
+              {c.title}
+            </h2>
+            <p class="mt-2 text-sm leading-relaxed text-slate-600">{c.description}</p>
+          </div>
+          <div class="mt-5 flex items-center justify-between border-t border-slate-100 pt-4 text-xs">
+            <span class="font-mono text-slate-500">{c.metrics}</span>
+            <span class="font-bold text-indigo-600 group-hover:translate-x-0.5 transition-transform">Open →</span>
+          </div>
+        </a>
+      ))}
+    </div>
+  </div>
+</BaseLayout>

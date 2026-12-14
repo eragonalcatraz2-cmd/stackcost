@@ -1,0 +1,175 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import AffiliateCard from '../../components/AffiliateCard.astro';
+import AdSlot from '../../components/AdSlot.astro';
+import FAQSection from '../../components/FAQSection.astro';
+import RelatedLinks from '../../components/RelatedLinks.astro';
+import { COMPARISONS, type ComparisonArticle } from '../../data/comparisons';
+import { SITE } from '../../config/site';
+
+export function getStaticPaths() {
+  return COMPARISONS.map((article) => ({
+    params: { slug: article.slug },
+    props: { article },
+  }));
+}
+
+interface Props {
+  article: ComparisonArticle;
+}
+
+const { article } = Astro.props;
+
+const articleSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'Article',
+  headline: article.title,
+  description: article.metaDescription,
+  datePublished: SITE.lastVerifiedISO,
+  dateModified: SITE.lastVerifiedISO,
+  author: { '@type': 'Organization', name: SITE.name },
+  publisher: { '@type': 'Organization', name: SITE.name },
+  image: `${SITE.url}${article.ogImage}`,
+};
+
+const relatedItems = article.relatedSlugs
+  .map((s) => COMPARISONS.find((c) => c.slug === s))
+  .filter((x): x is ComparisonArticle => Boolean(x))
+  .map((c) => ({
+    href: `/compare/${c.slug}`,
+    title: c.title,
+    badge: c.category,
+    description: c.metaDescription,
+  }));
+---
+
+<BaseLayout
+  title={article.title}
+  description={article.metaDescription}
+  canonicalPath={`/compare/${article.slug}`}
+  ogImage={article.ogImage}
+  ogType="article"
+  publishedTime={SITE.lastVerifiedISO}
+  jsonLd={articleSchema}
+>
+  <div class="mx-auto max-w-5xl px-4 py-8 sm:px-6 lg:px-8">
+    <Breadcrumbs
+      items={[
+        { label: 'Home', href: '/' },
+        { label: 'Comparisons', href: '/compare' },
+        { label: article.category },
+      ]}
+    />
+
+    <header>
+      <div class="flex flex-wrap items-center gap-2.5 text-xs">
+        <span class="rounded-full bg-indigo-50 px-2.5 py-0.5 font-bold text-indigo-700">
+          {article.category}
+        </span>
+        <span class="font-mono text-slate-500">Updated {SITE.lastVerifiedDate} · {article.readingTime}</span>
+      </div>
+      <h1 class="mt-3 text-3xl sm:text-4xl font-extrabold tracking-tight text-slate-900 leading-tight">
+        {article.title}
+      </h1>
+      <p class="mt-3 text-base leading-relaxed text-slate-600">{article.metaDescription}</p>
+    </header>
+
+    <!-- Verdict Box + Direct Calculator CTA -->
+    <section class="mt-7 rounded-2xl border border-emerald-200 bg-gradient-to-br from-emerald-50/80 to-white p-6 shadow-sm">
+      <h2 class="text-sm font-extrabold uppercase tracking-wider text-emerald-800">{article.verdictTitle}</h2>
+      <p class="mt-2 text-sm sm:text-base leading-relaxed text-slate-800">{article.verdictSummary}</p>
+      <div class="mt-4">
+        <a
+          href={article.calculatorHref}
+          class="inline-flex items-center gap-2 rounded-xl bg-slate-900 px-5 py-2.5 text-xs sm:text-sm font-bold text-white shadow-sm hover:bg-indigo-600 transition-colors"
+        >
+          <span>{article.calculatorCta}</span>
+        </a>
+      </div>
+    </section>
+
+    <AdSlot placement="topLeaderboard" />
+
+    <!-- Side-by-Side Comparison Table -->
+    <section class="mt-8 overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
+      <div class="border-b border-slate-200 bg-slate-50 px-5 py-3.5">
+        <h2 class="text-sm font-bold text-slate-900">Verified {SITE.lastVerifiedDate} Side-by-Side Pricing Table</h2>
+      </div>
+      <div class="overflow-x-auto">
+        <table class="min-w-full divide-y divide-slate-200 text-left text-xs sm:text-sm">
+          <thead class="bg-slate-50/70">
+            <tr>
+              {article.quickTable.headers.map((h) => (
+                <th class="px-4 py-3 font-bold text-slate-700 whitespace-nowrap">{h}</th>
+              ))}
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-slate-100 bg-white">
+            {article.quickTable.rows.map((row) => (
+              <tr class="hover:bg-slate-50/70">
+                {row.map((cell, cIdx) => (
+                  <td class:list={['px-4 py-3 text-slate-700', cIdx === 0 && 'font-bold text-slate-900 whitespace-nowrap']}>
+                    {cell}
+                  </td>
+                ))}
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Editorial Analysis -->
+    <article class="prose-editorial mt-8 rounded-2xl border border-slate-200 bg-white p-6 sm:p-8 shadow-sm">
+      {article.sections.map((sec, idx) => (
+        <section>
+          <h2>{sec.heading}</h2>
+          {sec.paragraphs.map((p) => (
+            <p>{p}</p>
+          ))}
+          {sec.bullets && (
+            <ul>
+              {sec.bullets.map((b) => (
+                <li>{b}</li>
+              ))}
+            </ul>
+          )}
+          {idx === 0 && <AdSlot placement="inArticle" />}
+        </section>
+      ))}
+    </article>
+
+    <!-- Recommended Partners -->
+    {article.recommendedPartners.length > 0 && (
+      <section class="mt-10">
+        <div class="flex items-center justify-between mb-4">
+          <h2 class="text-lg font-bold text-slate-900">Recommended Platforms From This Benchmark</h2>
+          <a href="/affiliate-disclosure" class="text-xs text-slate-400 hover:text-indigo-600">Disclosure</a>
+        </div>
+        <div class="grid gap-4 sm:grid-cols-2">
+          {article.recommendedPartners.map((pid) => (
+            <AffiliateCard partnerId={pid} sourcePage={`compare-${article.slug}`} />
+          ))}
+        </div>
+      </section>
+    )}
+
+    <FAQSection faqs={article.faqs} />
+
+    {relatedItems.length > 0 && (
+      <RelatedLinks
+        heading="Continue Comparing"
+        links={[
+          {
+            href: article.calculatorHref,
+            badge: 'Interactive Tool',
+            title: article.calculatorCta.replace(' →', ''),
+            description: 'Plug in your exact usage sliders and export a shareable Markdown cost breakdown.',
+          },
+          ...relatedItems,
+        ]}
+      />
+    )}
+  </div>
+</BaseLayout>

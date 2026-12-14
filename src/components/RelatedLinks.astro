@@ -1,0 +1,35 @@
+---
+export interface RelatedLinkItem {
+  href: string;
+  title: string;
+  badge: string;
+  description: string;
+}
+
+export interface Props {
+  heading?: string;
+  links: RelatedLinkItem[];
+}
+
+const { heading = 'Related Cost Calculators & Benchmarks', links } = Astro.props;
+---
+
+<section class="mt-14">
+  <h2 class="text-lg font-bold tracking-tight text-slate-900">{heading}</h2>
+  <div class="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+    {links.map((item) => (
+      <a
+        href={item.href}
+        class="group rounded-xl border border-slate-200 bg-white p-5 shadow-sm transition-all hover:border-indigo-300 hover:shadow-md"
+      >
+        <span class="inline-block rounded-md bg-indigo-50 px-2 py-0.5 text-[11px] font-semibold text-indigo-700">
+          {item.badge}
+        </span>
+        <h3 class="mt-2.5 text-sm font-bold text-slate-900 group-hover:text-indigo-600 transition-colors">
+          {item.title}
+        </h3>
+        <p class="mt-1.5 text-xs leading-relaxed text-slate-600">{item.description}</p>
+      </a>
+    ))}
+  </div>
+</section>

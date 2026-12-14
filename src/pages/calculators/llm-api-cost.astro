@@ -1,0 +1,125 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import LlmApiCalculator from '../../components/calculators/LlmApiCalculator';
+import AdSlot from '../../components/AdSlot.astro';
+import FAQSection from '../../components/FAQSection.astro';
+import RelatedLinks from '../../components/RelatedLinks.astro';
+import { SITE } from '../../config/site';
+
+const appSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'WebApplication',
+  name: 'StackCost LLM API Token & Caching Cost Calculator (2026)',
+  url: `${SITE.url}/calculators/llm-api-cost`,
+  applicationCategory: 'DeveloperApplication',
+  operatingSystem: 'All',
+  offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+};
+
+const faqs = [
+  {
+    question: 'How does prompt caching affect monthly LLM API bills in 2026?',
+    answer:
+      'Prompt caching reduces repeated input prefix costs (system instructions, tool schemas, codebase context) by 90% to 98%. OpenAI offers automatic cache reads up to 95% off, Anthropic Claude 5.5 offers 95% read discounts with explicit 1.25x (5-minute) or 2x (1-hour) write rates, Google Gemini offers ~90%–95% cached read discounts, and DeepSeek prefix cache hits drop 30x–50x below cache misses.',
+  },
+  {
+    question: 'Why did my OpenAI cost jump above 272,000 input tokens?',
+    answer:
+      'On OpenAI flagship and workhorse models (such as GPT-6 Astra and GPT-6.1 Sol), prompts exceeding 272,000 input tokens cross the long-context threshold, applying a 2x multiplier on input/cache rates and a 1.5x multiplier on output tokens. Google Gemini 4 Carbon supports up to 2M context without the same 272K cliff.',
+  },
+  {
+    question: 'Are internal reasoning / thinking tokens billed as output tokens?',
+    answer:
+      'Yes. Across OpenAI GPT-6 series, Anthropic Claude 5.5 reasoning modes, and Google Gemini 4 models, internal chain-of-thought reasoning tokens are counted and billed at the output token rate. Increase your average output token slider when modeling heavy reasoning prompts.',
+  },
+  {
+    question: 'Can Batch API 50% discounts stack with prompt caching?',
+    answer:
+      'On Anthropic Claude 5.5 and Google Gemini Batch/Flex tiers, 50% asynchronous Batch discounts apply directly to your offline jobs and can deliver 75%–90% total savings when paired with prefix caching for document extraction or overnight evaluation runs.',
+  },
+];
+---
+
+<BaseLayout
+  title="LLM API Cost Calculator 2026 — OpenAI GPT-6, Claude 5.5, Gemini 4 & DeepSeek"
+  description="Interactive 2026 LLM API pricing calculator comparing OpenAI GPT-6, Anthropic Claude 5.5, Google Gemini 4, and DeepSeek V4.1 with prompt caching, 50% Batch discounts, and >272K multipliers."
+  canonicalPath="/calculators/llm-api-cost"
+  ogImage="/images/og-llm.jpg"
+  jsonLd={appSchema}
+>
+  <div class="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
+    <Breadcrumbs
+      items={[
+        { label: 'Home', href: '/' },
+        { label: 'Calculators', href: '/calculators' },
+        { label: 'LLM API Cost Calculator' },
+      ]}
+    />
+
+    <div class="mb-7 max-w-3xl">
+      <div class="flex flex-wrap items-center gap-2">
+        <span class="rounded-full bg-emerald-50 px-2.5 py-0.5 text-xs font-bold text-emerald-700 ring-1 ring-emerald-600/20">
+          Verified {SITE.lastVerifiedDate}
+        </span>
+        <span class="font-mono text-xs text-slate-500">12 Models · Caching + Batch + Peak/Off-Peak</span>
+      </div>
+      <h1 class="mt-2.5 text-3xl sm:text-4xl font-extrabold tracking-tight text-slate-900">
+        LLM API Token &amp; Prompt Caching Cost Calculator
+      </h1>
+      <p class="mt-2.5 text-sm sm:text-base leading-relaxed text-slate-600">
+        Estimate real production API spend across OpenAI GPT-6, Anthropic Claude 5.5, Google Gemini 4, and DeepSeek V4.1—accounting for cache hit rates, cache write overhead, Batch API 50% discounts, DeepSeek off-peak windows, and OpenAI long-context multipliers.
+      </p>
+    </div>
+
+    <LlmApiCalculator client:load />
+
+    <AdSlot placement="belowCalculator" />
+
+    <article class="prose-editorial mt-12 rounded-2xl border border-slate-200 bg-white p-6 sm:p-8 shadow-sm">
+      <h2>How 2026 LLM API Billing Actually Works</h2>
+      <p>
+        Comparing headline input prices per million tokens is the fastest way to miscalculate an AI product’s gross margin. In late 2026, four billing levers dominate real-world unit economics:
+      </p>
+      <ul>
+        <li>
+          <strong>Output-to-Input Ratio (5x Spread):</strong> Frontier and workhorse models charge <strong>5× more per output token</strong> than per input token (for example, GPT-6.1 Sol and Claude Sonnet 5.5 both bill $2/1M input vs. $10/1M output). Because internal reasoning tokens also count as output, verbose thinking budgets can triple your effective bill overnight.
+        </li>
+        <li>
+          <strong>Prompt Caching Architecture:</strong> Agentic apps repeatedly send the same system prompt, JSON tool definitions, and conversation prefix. At an 80% cache hit rate, effective input spend drops by 70%–92%. Watch Anthropic’s 1.25× (5-minute TTL) or 2× (1-hour TTL) cache write fee if your prefix mutates on every request.
+        </li>
+        <li>
+          <strong>Long-Context Thresholds:</strong> OpenAI applies a 2× input and 1.5× output multiplier once a single prompt exceeds 272,000 tokens. For whole-repo audits or massive legal PDF ingestion, Gemini 4 Carbon/Neon and Claude 5.5 often beat OpenAI by 2×–4×.
+        </li>
+        <li>
+          <strong>Model Routing &amp; Off-Peak Scheduling:</strong> Routing 70% of simple classification/extraction traffic to Claude Haiku 5.5 ($0.10/$0.50), Gemini 3.1 Flash-Lite ($0.25/$1.50), or DeepSeek V4.1-Flash off-peak ($0.15/$0.60) cuts total AI COGS by more than 80% without hurting user-perceived quality.
+        </li>
+      </ul>
+    </article>
+
+    <FAQSection faqs={faqs} />
+
+    <RelatedLinks
+      links={[
+        {
+          href: '/compare/openai-vs-anthropic-vs-gemini-api-pricing',
+          badge: 'Comparison',
+          title: 'OpenAI vs Anthropic vs Gemini API Pricing (2026)',
+          description: 'Side-by-side breakdown of GPT-6, Claude 5.5, and Gemini 4 token rates, caching rules, and hidden multipliers.',
+        },
+        {
+          href: '/guides/how-to-cut-llm-api-costs-by-80-percent',
+          badge: 'Engineering Guide',
+          title: 'How to Cut LLM API Costs by 80% Without Losing Quality',
+          description: 'Concrete patterns for prefix caching, tiered model routing, structured output compaction, and Batch queues.',
+        },
+        {
+          href: '/calculators/cloud-gpu-cost',
+          badge: 'Calculator',
+          title: 'Self-Host GPU vs LLM API Breakeven Calculator',
+          description: 'Find the exact monthly token volume where renting a dedicated H100/A100 becomes cheaper than API calls.',
+        },
+      ]}
+    />
+  </div>
+</BaseLayout>

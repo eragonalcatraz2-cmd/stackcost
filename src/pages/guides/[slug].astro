@@ -1,0 +1,147 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import AffiliateCard from '../../components/AffiliateCard.astro';
+import AdSlot from '../../components/AdSlot.astro';
+import FAQSection from '../../components/FAQSection.astro';
+import RelatedLinks from '../../components/RelatedLinks.astro';
+import { GUIDES, type GuideArticle } from '../../data/guides';
+import { SITE } from '../../config/site';
+
+export function getStaticPaths() {
+  return GUIDES.map((guide) => ({
+    params: { slug: guide.slug },
+    props: { guide },
+  }));
+}
+
+interface Props {
+  guide: GuideArticle;
+}
+
+const { guide } = Astro.props;
+
+const articleSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'Article',
+  headline: guide.title,
+  description: guide.metaDescription,
+  datePublished: SITE.lastVerifiedISO,
+  dateModified: SITE.lastVerifiedISO,
+  author: { '@type': 'Organization', name: SITE.name },
+  publisher: { '@type': 'Organization', name: SITE.name },
+  image: `${SITE.url}${guide.ogImage}`,
+};
+
+const related = guide.relatedGuideSlugs
+  .map((s) => GUIDES.find((g) => g.slug === s))
+  .filter((x): x is GuideArticle => Boolean(x))
+  .map((g) => ({
+    href: `/guides/${g.slug}`,
+    title: g.title,
+    badge: g.category,
+    description: g.metaDescription,
+  }));
+---
+
+<BaseLayout
+  title={guide.title}
+  description={guide.metaDescription}
+  canonicalPath={`/guides/${guide.slug}`}
+  ogImage={guide.ogImage}
+  ogType="article"
+  publishedTime={SITE.lastVerifiedISO}
+  jsonLd={articleSchema}
+>
+  <div class="mx-auto max-w-5xl px-4 py-8 sm:px-6 lg:px-8">
+    <Breadcrumbs
+      items={[
+        { label: 'Home', href: '/' },
+        { label: 'Guides', href: '/guides' },
+        { label: guide.category },
+      ]}
+    />
+
+    <header>
+      <div class="flex flex-wrap items-center gap-2.5 text-xs">
+        <span class="rounded-full bg-indigo-50 px-2.5 py-0.5 font-bold text-indigo-700">{guide.category}</span>
+        <span class="font-mono text-slate-500">Updated {SITE.lastVerifiedDate} · {guide.readingTime}</span>
+      </div>
+      <h1 class="mt-3 text-3xl sm:text-4xl font-extrabold tracking-tight text-slate-900 leading-tight">
+        {guide.title}
+      </h1>
+      <p class="mt-3 text-base text-slate-600 leading-relaxed">{guide.metaDescription}</p>
+    </header>
+
+    <!-- Key Takeaways Box -->
+    <section class="mt-7 rounded-2xl border border-indigo-200 bg-indigo-50/50 p-6">
+      <h2 class="text-xs font-extrabold uppercase tracking-wider text-indigo-800">Key Engineering Takeaways</h2>
+      <ul class="mt-3 space-y-2 text-sm text-slate-800 list-disc pl-5">
+        {guide.summaryBullets.map((b) => (
+          <li>{b}</li>
+        ))}
+      </ul>
+      <div class="mt-5">
+        <a
+          href={guide.calculatorHref}
+          class="inline-flex items-center gap-2 rounded-xl bg-slate-900 px-5 py-2.5 text-xs sm:text-sm font-bold text-white shadow-sm hover:bg-indigo-600 transition-colors"
+        >
+          <span>{guide.calculatorCta}</span>
+        </a>
+      </div>
+    </section>
+
+    <AdSlot placement="topLeaderboard" />
+
+    <article class="prose-editorial mt-8 rounded-2xl border border-slate-200 bg-white p-6 sm:p-8 shadow-sm">
+      {guide.sections.map((sec, idx) => (
+        <section>
+          <h2>{sec.heading}</h2>
+          {sec.paragraphs.map((p) => (
+            <p>{p}</p>
+          ))}
+          {sec.bullets && (
+            <ul>
+              {sec.bullets.map((b) => (
+                <li>{b}</li>
+              ))}
+            </ul>
+          )}
+          {sec.codeSnippet && (
+            <pre class="my-4 overflow-x-auto rounded-xl bg-slate-950 p-4 text-xs text-emerald-300 font-mono leading-relaxed"><code>{sec.codeSnippet}</code></pre>
+          )}
+          {idx === 0 && <AdSlot placement="inArticle" />}
+        </section>
+      ))}
+    </article>
+
+    {guide.recommendedPartners.length > 0 && (
+      <section class="mt-10">
+        <div class="flex items-center justify-between mb-4">
+          <h2 class="text-lg font-bold text-slate-900">Featured Infrastructure &amp; Tool Partners</h2>
+          <a href="/affiliate-disclosure" class="text-xs text-slate-400 hover:text-indigo-600">Disclosure</a>
+        </div>
+        <div class="grid gap-4 sm:grid-cols-2">
+          {guide.recommendedPartners.map((pid) => (
+            <AffiliateCard partnerId={pid} sourcePage={`guide-${guide.slug}`} />
+          ))}
+        </div>
+      </section>
+    )}
+
+    <FAQSection faqs={guide.faqs} />
+
+    <RelatedLinks
+      heading="Next Recommended Guides & Calculators"
+      links={[
+        {
+          href: guide.calculatorHref,
+          badge: 'Calculator',
+          title: guide.calculatorCta.replace(' →', ''),
+          description: 'Model your exact numbers interactively with shareable URL parameters.',
+        },
+        ...related,
+      ]}
+    />
+  </div>
+</BaseLayout>

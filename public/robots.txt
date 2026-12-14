@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+
+# Update sitemap URL after connecting your custom domain
+Sitemap: https://stackcost.pages.dev/sitemap-index.xml

@@ -1,0 +1,79 @@
+---
+import { SITE, MONETIZATION } from '../config/site';
+
+const year = new Date().getFullYear();
+---
+
+<footer class="mt-20 border-t border-slate-200 bg-slate-950 text-slate-300">
+  <div class="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
+    <div class="grid gap-10 md:grid-cols-2 lg:grid-cols-5">
+      <div class="lg:col-span-2">
+        <a href="/" class="flex items-center gap-2.5">
+          <img src="/favicon.svg" alt={`${SITE.name} logo`} width="30" height="30" class="h-7 w-7 rounded-lg" />
+          <span class="text-lg font-extrabold tracking-tight text-white">{SITE.name}</span>
+        </a>
+        <p class="mt-3 max-w-md text-sm leading-relaxed text-slate-400">
+          Independent, formula-verified cost calculators and 2026 pricing benchmarks for engineering teams, indie founders, and AI builders comparing LLM APIs, automation platforms, cloud GPUs, and payment MoRs.
+        </p>
+        <p class="mt-4 text-xs leading-relaxed text-slate-500">
+          <strong class="text-slate-400">Transparency Note:</strong> Some outbound links on {SITE.name} are partner/affiliate links. They never influence our cost math or rankings—see our{' '}
+          <a href="/affiliate-disclosure" class="underline hover:text-emerald-400">Affiliate Disclosure</a> and{' '}
+          <a href="/methodology" class="underline hover:text-emerald-400">Pricing Methodology</a>.
+        </p>
+
+        {MONETIZATION.cryptoSupport.enabled && (
+          <div class="mt-5 rounded-xl border border-slate-800 bg-slate-900/70 p-3.5 text-xs">
+            <div class="flex items-center justify-between gap-2">
+              <span class="font-semibold text-emerald-400">Saved money with {SITE.name}?</span>
+              <a href="/sponsor" class="font-medium text-indigo-400 hover:text-indigo-300">
+                Sponsor a Benchmark →
+              </a>
+            </div>
+            <p class="mt-1 text-slate-400">
+              Independent &amp; ad-light. Direct B2B sponsorships and Bitcoin / Lightning tips keep pricing tables updated monthly.
+            </p>
+          </div>
+        )}
+      </div>
+
+      <div>
+        <h3 class="text-xs font-semibold uppercase tracking-wider text-white">Calculators</h3>
+        <ul class="mt-3 space-y-2.5 text-sm">
+          <li><a href="/calculators/llm-api-cost" class="hover:text-white transition-colors">LLM API Token Cost</a></li>
+          <li><a href="/calculators/automation-tco" class="hover:text-white transition-colors">Zapier vs Make vs n8n</a></li>
+          <li><a href="/calculators/ai-coding-roi" class="hover:text-white transition-colors">AI Coding IDE ROI</a></li>
+          <li><a href="/calculators/cloud-gpu-cost" class="hover:text-white transition-colors">Cloud GPU vs API</a></li>
+          <li><a href="/calculators/saas-infra-mor-fees" class="hover:text-white transition-colors">SaaS Infra &amp; MoR Fees</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h3 class="text-xs font-semibold uppercase tracking-wider text-white">Top Benchmarks</h3>
+        <ul class="mt-3 space-y-2.5 text-sm">
+          <li><a href="/compare/zapier-vs-make-vs-n8n-pricing" class="hover:text-white transition-colors">Zapier vs Make vs n8n</a></li>
+          <li><a href="/compare/openai-vs-anthropic-vs-gemini-api-pricing" class="hover:text-white transition-colors">OpenAI vs Claude vs Gemini</a></li>
+          <li><a href="/compare/stripe-vs-lemon-squeezy-vs-paddle-fees" class="hover:text-white transition-colors">Lemon Squeezy Migration MoRs</a></li>
+          <li><a href="/guides/best-vps-for-self-hosting-n8n" class="hover:text-white transition-colors">Best VPS for n8n</a></li>
+          <li><a href="/guides/how-to-cut-llm-api-costs-by-80-percent" class="hover:text-white transition-colors">Cut LLM Costs by 80%</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h3 class="text-xs font-semibold uppercase tracking-wider text-white">Trust &amp; Legal</h3>
+        <ul class="mt-3 space-y-2.5 text-sm">
+          <li><a href="/methodology" class="hover:text-white transition-colors">Methodology</a></li>
+          <li><a href="/about" class="hover:text-white transition-colors">About {SITE.name}</a></li>
+          <li><a href="/sponsor" class="hover:text-white transition-colors">Sponsor &amp; BTC Tips</a></li>
+          <li><a href="/affiliate-disclosure" class="hover:text-white transition-colors">Affiliate Disclosure</a></li>
+          <li><a href="/privacy-policy" class="hover:text-white transition-colors">Privacy Policy</a></li>
+          <li><a href="/terms" class="hover:text-white transition-colors">Terms of Use</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="mt-12 flex flex-col sm:flex-row items-center justify-between gap-4 border-t border-slate-800 pt-6 text-xs text-slate-500">
+      <p>© {year} {SITE.name}. Pricing data verified {SITE.lastVerifiedDate}. Not affiliated with OpenAI, Anthropic, Google, Zapier, or Stripe.</p>
+      <p class="font-mono">Built for speed · Zero server bloat</p>
+    </div>
+  </div>
+</footer>

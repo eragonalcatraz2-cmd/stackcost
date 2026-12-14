@@ -1,0 +1,35 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import { SITE } from '../config/site';
+---
+
+<BaseLayout
+  title="Terms of Use"
+  description={`Terms of use and pricing benchmark disclaimer for ${SITE.name}.`}
+  canonicalPath="/terms"
+>
+  <div class="mx-auto max-w-4xl px-4 py-10 sm:px-6 lg:px-8">
+    <Breadcrumbs items={[{ label: 'Home', href: '/' }, { label: 'Terms of Use' }]} />
+
+    <h1 class="text-3xl font-extrabold tracking-tight text-slate-900">Terms of Use</h1>
+    <p class="mt-2 text-xs font-mono text-slate-500">Last Updated: {SITE.lastVerifiedDate}</p>
+
+    <article class="prose-editorial mt-8 rounded-2xl border border-slate-200 bg-white p-6 sm:p-8 shadow-sm">
+      <h2>1. Informational Estimates Only</h2>
+      <p>
+        All cost calculations, tier tables, and pricing comparisons on {SITE.name} are provided strictly for informational and budgeting estimation purposes. Cloud, AI API, SaaS, and payment processor prices change frequently and may vary by region, currency, VAT/tax jurisdiction, enterprise discounts, or usage overages. Always verify final rates on the official vendor pricing page before signing contracts.
+      </p>
+
+      <h2>2. No Financial, Tax, or Legal Advice</h2>
+      <p>
+        Nothing on {SITE.name}—including discussions of Merchant of Record VAT/GST handling, Stripe Tax, or software licensing—constitutes professional legal, accounting, or tax advice. Consult a qualified tax or legal advisor for your specific jurisdiction.
+      </p>
+
+      <h2>3. Trademarks</h2>
+      <p>
+        All product names, company names, and trademarks mentioned on {SITE.name} (including OpenAI, Anthropic, Google, DeepSeek, Zapier, Make, n8n, Stripe, Paddle, Polar, Creem, RunPod, Modal, Cloudflare, Vercel, Supabase, and others) belong to their respective owners. {SITE.name} is an independent benchmark publication and is not endorsed by these vendors.
+      </p>
+    </article>
+  </div>
+</BaseLayout>

@@ -1,0 +1,49 @@
+---
+import { AFFILIATES, getAffiliateUrl } from '../config/affiliates';
+
+export interface Props {
+  partnerId: string;
+  sourcePage?: string;
+  compact?: boolean;
+  customNote?: string;
+}
+
+const { partnerId, sourcePage = 'page', compact = false, customNote } = Astro.props;
+const partner = AFFILIATES[partnerId];
+if (!partner) return null;
+const href = getAffiliateUrl(partnerId, sourcePage);
+---
+
+<div class:list={[
+  'rounded-xl border border-slate-200 bg-white shadow-sm transition-all hover:border-indigo-300 hover:shadow-md',
+  compact ? 'p-4' : 'p-5',
+]}>
+  <div class="flex items-start justify-between gap-3">
+    <div>
+      <span class="inline-flex items-center rounded-full bg-emerald-50 px-2.5 py-0.5 text-[11px] font-semibold text-emerald-700 ring-1 ring-inset ring-emerald-600/20">
+        {partner.badge}
+      </span>
+      <h3 class="mt-2 text-base font-bold text-slate-900">{partner.name}</h3>
+    </div>
+    <span class="shrink-0 rounded-md bg-slate-100 px-2 py-1 font-mono text-xs font-semibold text-slate-700">
+      {partner.highlightMetric}
+    </span>
+  </div>
+
+  <p class="mt-2 text-sm leading-relaxed text-slate-600">
+    {customNote ?? partner.tagline}
+  </p>
+
+  <div class="mt-4 flex items-center justify-between gap-3">
+    <a
+      href={href}
+      target="_blank"
+      rel="sponsored noopener noreferrer"
+      class="inline-flex items-center justify-center gap-1.5 rounded-lg bg-indigo-600 px-4 py-2 text-xs font-semibold text-white shadow-sm hover:bg-indigo-700 transition-colors"
+    >
+      <span>{partner.ctaLabel}</span>
+      <span aria-hidden="true">↗</span>
+    </a>
+    <span class="text-[11px] text-slate-400">Partner link</span>
+  </div>
+</div>

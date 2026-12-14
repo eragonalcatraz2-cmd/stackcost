@@ -1,0 +1,109 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import AutomationTcoCalculator from '../../components/calculators/AutomationTcoCalculator';
+import AdSlot from '../../components/AdSlot.astro';
+import FAQSection from '../../components/FAQSection.astro';
+import RelatedLinks from '../../components/RelatedLinks.astro';
+import { SITE } from '../../config/site';
+
+const appSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'WebApplication',
+  name: 'Zapier vs Make vs n8n Automation TCO Calculator (2026)',
+  url: `${SITE.url}/calculators/automation-tco`,
+  applicationCategory: 'BusinessApplication',
+  operatingSystem: 'All',
+  offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+};
+
+const faqs = [
+  {
+    question: 'Why is n8n so much cheaper than Zapier and Make for multi-step AI workflows?',
+    answer:
+      'Zapier charges per successful action Task and Make charges per executed Module Operation (including triggers and filters). A 15-step AI agent loop running 10,000 times/month consumes 140,000 Zapier tasks or 150,000 Make credits—but only 10,000 executions on n8n Cloud, or $0 in software fees on self-hosted n8n Community Edition.',
+  },
+  {
+    question: 'What VPS specs do I need to self-host n8n reliably?',
+    answer:
+      'For up to 100,000–150,000 monthly workflow executions, a 2 vCPU / 4 GB RAM NVMe VPS (such as Hetzner CX23 at ~€5.49/mo + IPv4, Hostinger KVM 1/2 with 1-click Docker n8n, or a $24 DigitalOcean Droplet) running n8n + Postgres + Redis handles production traffic effortlessly.',
+  },
+  {
+    question: 'When is Make.com better than self-hosted n8n?',
+    answer:
+      'If your workflows are simple (3–5 modules), volume is under 40,000 credits/month, and nobody on your team wants to manage Docker updates or SSL renewals, Make Core ($12–$38/mo) provides the fastest visual builder with zero infrastructure overhead.',
+  },
+];
+---
+
+<BaseLayout
+  title="Zapier vs Make vs n8n Cost Calculator 2026 — True Automation TCO"
+  description="Calculate true monthly and 3-year costs across Zapier tasks, Make credits, n8n Cloud executions, and self-hosted n8n on Hetzner, Hostinger, or DigitalOcean."
+  canonicalPath="/calculators/automation-tco"
+  ogImage="/images/og-automation.jpg"
+  jsonLd={appSchema}
+>
+  <div class="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
+    <Breadcrumbs
+      items={[
+        { label: 'Home', href: '/' },
+        { label: 'Calculators', href: '/calculators' },
+        { label: 'Zapier vs Make vs n8n TCO' },
+      ]}
+    />
+
+    <div class="mb-7 max-w-3xl">
+      <span class="rounded-full bg-emerald-50 px-2.5 py-0.5 text-xs font-bold text-emerald-700 ring-1 ring-emerald-600/20">
+        Verified {SITE.lastVerifiedDate} Pricing
+      </span>
+      <h1 class="mt-2.5 text-3xl sm:text-4xl font-extrabold tracking-tight text-slate-900">
+        Zapier vs Make vs n8n Cost Calculator
+      </h1>
+      <p class="mt-2.5 text-sm sm:text-base leading-relaxed text-slate-600">
+        Stop guessing from misleading tier headlines. Enter your monthly runs, average nodes per workflow, and team size to compare real Task, Credit, Execution, and Self-Hosted VPS costs side by side.
+      </p>
+    </div>
+
+    <AutomationTcoCalculator client:load />
+
+    <AdSlot placement="belowCalculator" />
+
+    <article class="prose-editorial mt-12 rounded-2xl border border-slate-200 bg-white p-6 sm:p-8 shadow-sm">
+      <h2>The Billing Unit Trap: Tasks vs. Credits vs. Executions</h2>
+      <p>
+        Most teams choose an automation platform based on its $12–$20 entry price and get blindsided six months later when adding AI agents, loops, or CRM enrichments. Understanding the underlying metering unit explains 90% of the bill delta:
+      </p>
+      <ul>
+        <li><strong>Zapier (Tasks):</strong> Triggers and basic filters are free, but every downstream action, AI prompt, webhook, or loop iteration burns 1 task. A 10-step Zap triggered 10,000 times consumes 90,000 tasks (~$499/mo annual on Professional, plus Team surcharges).</li>
+        <li><strong>Make.com (Operations / Credits):</strong> Every module that executes—including the trigger, iterator, and router—burns 1 credit. Make’s per-credit cost is dramatically lower than Zapier’s, making it the sweet spot for visual no-code teams under ~150K monthly operations.</li>
+        <li><strong>n8n Cloud (Full Executions):</strong> One workflow run equals one execution whether it contains 3 nodes or 40 nodes, with unlimited active workflows and unlimited users included across paid tiers (€20/mo Starter for 2,500 runs; €50/mo Pro for 10,000 runs).</li>
+        <li><strong>Self-Hosted n8n (Fixed VPS):</strong> Running n8n Community Edition in Docker on a $6.50–$24/mo VPS decouples cost from step count completely—often saving agencies $3,000 to $15,000+ per year.</li>
+      </ul>
+    </article>
+
+    <FAQSection faqs={faqs} />
+
+    <RelatedLinks
+      links={[
+        {
+          href: '/compare/zapier-vs-make-vs-n8n-pricing',
+          badge: 'Deep Comparison',
+          title: 'Zapier vs Make vs n8n Pricing Breakdown (2026)',
+          description: 'Full tier tables, hidden overage rules, and when to migrate off Zapier.',
+        },
+        {
+          href: '/guides/best-vps-for-self-hosting-n8n',
+          badge: 'Hosting Guide',
+          title: 'Best VPS for Self-Hosting n8n in 2026',
+          description: 'Benchmarking Hetzner, Hostinger KVM, DigitalOcean, and Vultr for Docker n8n queue mode.',
+        },
+        {
+          href: '/compare/n8n-cloud-vs-self-hosted-vps-cost',
+          badge: 'Comparison',
+          title: 'n8n Cloud vs Self-Hosted VPS: True TCO & Ops Effort',
+          description: 'When paying €50/mo for n8n Cloud beats managing your own Docker server.',
+        },
+      ]}
+    />
+  </div>
+</BaseLayout>

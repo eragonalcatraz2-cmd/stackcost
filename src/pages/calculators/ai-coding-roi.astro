@@ -1,0 +1,96 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import AiCodingRoiCalculator from '../../components/calculators/AiCodingRoiCalculator';
+import AdSlot from '../../components/AdSlot.astro';
+import FAQSection from '../../components/FAQSection.astro';
+import RelatedLinks from '../../components/RelatedLinks.astro';
+import { SITE } from '../../config/site';
+
+const appSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'WebApplication',
+  name: 'AI Coding Tool Team Cost & ROI Calculator (2026)',
+  url: `${SITE.url}/calculators/ai-coding-roi`,
+  applicationCategory: 'BusinessApplication',
+  operatingSystem: 'All',
+  offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+};
+
+const faqs = [
+  {
+    question: 'Why do Cursor team bills sometimes exceed the $30/seat headline price?',
+    answer:
+      'Under Cursor’s metered usage pool structure, base tiers cover first-party usage allowances while heavy consumption of third-party frontier models (such as Anthropic Claude or OpenAI GPT-6) is billed at API list rates. Adding a $15–$50/seat buffer prevents budget surprises.',
+  },
+  {
+    question: 'Does Claude Code require a separate subscription fee?',
+    answer:
+      'No. Claude Code is bundled natively into Anthropic’s paid subscriptions: Claude Pro ($20/mo or $17/mo annual), Max ($100/mo with $100 API credits), Team Standard ($25/mo or $20/mo annual), and Team Premium ($125/mo or $100/mo annual).',
+  },
+  {
+    question: 'How does GitHub Copilot’s AI Credits billing work?',
+    answer:
+      'Inline code completions remain unlimited on paid Copilot plans, while chat, agents, and frontier reasoning models draw from monthly credit pools ($0.01/credit): Pro includes 1,500 credits ($10/mo), Business pools 1,900 credits per seat ($19/mo), and Enterprise pools 3,900 credits per seat ($39/mo).',
+  },
+];
+---
+
+<BaseLayout
+  title="AI Coding IDE Cost & ROI Calculator 2026 — Cursor, Copilot, Windsurf & Claude Code"
+  description="Calculate annual seat spend, third-party API overage exposure, breakeven minutes per developer, and CFO ROI across Cursor, GitHub Copilot, Windsurf, and Claude Code."
+  canonicalPath="/calculators/ai-coding-roi"
+  ogImage="/images/og-default.jpg"
+  jsonLd={appSchema}
+>
+  <div class="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
+    <Breadcrumbs
+      items={[
+        { label: 'Home', href: '/' },
+        { label: 'Calculators', href: '/calculators' },
+        { label: 'AI Coding IDE ROI' },
+      ]}
+    />
+
+    <div class="mb-7 max-w-3xl">
+      <span class="rounded-full bg-emerald-50 px-2.5 py-0.5 text-xs font-bold text-emerald-700 ring-1 ring-emerald-600/20">
+        Verified {SITE.lastVerifiedDate} Seat Pricing
+      </span>
+      <h1 class="mt-2.5 text-3xl sm:text-4xl font-extrabold tracking-tight text-slate-900">
+        AI Coding Stack Cost &amp; Engineering ROI Calculator
+      </h1>
+      <p class="mt-2.5 text-sm sm:text-base leading-relaxed text-slate-600">
+        Model annual licensing costs, metered API overage risk, and productivity payback across Cursor, GitHub Copilot, Windsurf, and Claude Code—and export a ready-to-paste CFO budget table in one click.
+      </p>
+    </div>
+
+    <AiCodingRoiCalculator client:load />
+
+    <AdSlot placement="belowCalculator" />
+
+    <FAQSection faqs={faqs} />
+
+    <RelatedLinks
+      links={[
+        {
+          href: '/compare/cursor-vs-github-copilot-vs-windsurf-pricing',
+          badge: 'Comparison',
+          title: 'Cursor vs GitHub Copilot vs Windsurf vs Claude Code (2026)',
+          description: 'Detailed seat pricing, credit pools, and hidden API overage risks for engineering leaders.',
+        },
+        {
+          href: '/guides/best-ai-coding-tools-for-teams-pricing-guide',
+          badge: 'Buyer Guide',
+          title: 'Best AI Coding Tools for Engineering Teams (Budget Playbook)',
+          description: 'How to mix $19 Copilot baseline seats with $100 Max/Super power-user tiers without wasting budget.',
+        },
+        {
+          href: '/calculators/llm-api-cost',
+          badge: 'Calculator',
+          title: 'LLM API Token Cost Calculator',
+          description: 'Estimate direct BYOK API costs for CLI coding agents and CI/CD code review bots.',
+        },
+      ]}
+    />
+  </div>
+</BaseLayout>

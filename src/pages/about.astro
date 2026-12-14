@@ -1,0 +1,38 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import { SITE } from '../config/site';
+---
+
+<BaseLayout
+  title={`About ${SITE.name}`}
+  description={`About ${SITE.name}: independent developer AI, cloud infrastructure, and SaaS cost calculators maintained for engineering leaders and indie founders.`}
+  canonicalPath="/about"
+>
+  <div class="mx-auto max-w-4xl px-4 py-10 sm:px-6 lg:px-8">
+    <Breadcrumbs items={[{ label: 'Home', href: '/' }, { label: 'About' }]} />
+
+    <h1 class="text-3xl sm:text-4xl font-extrabold tracking-tight text-slate-900">About {SITE.name}</h1>
+
+    <article class="prose-editorial mt-8 rounded-2xl border border-slate-200 bg-white p-6 sm:p-8 shadow-sm">
+      <h2>Why We Built {SITE.name}</h2>
+      <p>
+        Modern AI and cloud pricing has become deliberately opaque. Headline "$0.10 per million tokens" or "$12/month" entry plans conceal 5× output token spreads, hidden reasoning tokens, per-step automation multipliers, per-seat PaaS taxes, and Merchant of Record international card surcharges.
+      </p>
+      <p>
+        {SITE.name} is an independent engineering publication and interactive calculator suite built to give developers, CTOs, and bootstrapped SaaS founders transparent, formula-backed cost visibility before committing to a vendor or signing an annual contract.
+      </p>
+
+      <h2>How {SITE.name} Stays Free</h2>
+      <p>
+        Every calculator and benchmark guide on {SITE.name} is 100% free with zero login walls or email gates. We fund ongoing pricing verification and hosting through three transparent channels: non-intrusive display advertising, clearly disclosed partner referral links (at zero extra cost to you), and direct developer/B2B sponsorships.
+      </p>
+
+      <h2>Contact</h2>
+      <p>
+        For pricing corrections, dataset suggestions, or direct benchmark sponsorships, reach us at{' '}
+        <a href={`mailto:${SITE.email}`} class="text-indigo-600 underline">{SITE.email}</a>.
+      </p>
+    </article>
+  </div>
+</BaseLayout>
