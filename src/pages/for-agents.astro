@@ -47,15 +47,15 @@ const webApiSchema = {
       </p>
     </header>
 
-    <!-- 4 Machine-Readable Endpoints -->
-    <section class="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+    <!-- 4 Machine-Readable Endpoints + x402 Live Endpoint -->
+    <section class="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
       <a
         href="/llms.txt"
         class="group rounded-2xl border border-slate-200 bg-white p-5 shadow-sm hover:border-indigo-400 transition-all"
       >
         <div class="font-mono text-xs font-bold text-indigo-600">/llms.txt</div>
         <h2 class="mt-1.5 text-base font-extrabold text-slate-900 group-hover:text-indigo-600">Agent Index</h2>
-        <p class="mt-1.5 text-xs text-slate-600">Concise Markdown sitemap of endpoints, query params, and verified verdicts.</p>
+        <p class="mt-1.5 text-xs text-slate-600">Free Markdown sitemap of endpoints, params &amp; verdicts.</p>
       </a>
 
       <a
@@ -63,8 +63,8 @@ const webApiSchema = {
         class="group rounded-2xl border border-slate-200 bg-white p-5 shadow-sm hover:border-indigo-400 transition-all"
       >
         <div class="font-mono text-xs font-bold text-indigo-600">/llms-full.txt</div>
-        <h2 class="mt-1.5 text-base font-extrabold text-slate-900 group-hover:text-indigo-600">Full Knowledge Dump</h2>
-        <p class="mt-1.5 text-xs text-slate-600">All 2026 pricing tables and comparison takeaways in one clean plain-text file.</p>
+        <h2 class="mt-1.5 text-base font-extrabold text-slate-900 group-hover:text-indigo-600">Full Knowledge</h2>
+        <p class="mt-1.5 text-xs text-slate-600">All 2026 pricing tables &amp; verdicts in one plain-text file.</p>
       </a>
 
       <a
@@ -72,8 +72,8 @@ const webApiSchema = {
         class="group rounded-2xl border border-slate-200 bg-white p-5 shadow-sm hover:border-emerald-400 transition-all"
       >
         <div class="font-mono text-xs font-bold text-emerald-700">/api/v1/pricing.json</div>
-        <h2 class="mt-1.5 text-base font-extrabold text-slate-900 group-hover:text-emerald-700">Live Pricing JSON</h2>
-        <p class="mt-1.5 text-xs text-slate-600">CORS-open static JSON API for LLM models, Zapier/Make/n8n, GPUs &amp; MoRs.</p>
+        <h2 class="mt-1.5 text-base font-extrabold text-slate-900 group-hover:text-emerald-700">Static JSON API</h2>
+        <p class="mt-1.5 text-xs text-slate-600">Free curated JSON for top 12 LLMs, automation, GPUs &amp; MoRs.</p>
       </a>
 
       <a
@@ -82,8 +82,19 @@ const webApiSchema = {
       >
         <div class="font-mono text-xs font-bold text-emerald-700">/.well-known/agent.json</div>
         <h2 class="mt-1.5 text-base font-extrabold text-slate-900 group-hover:text-emerald-700">Agent Manifest</h2>
-        <p class="mt-1.5 text-xs text-slate-600">Capabilities manifest listing MCP tool names and zero-auth citation specs.</p>
+        <p class="mt-1.5 text-xs text-slate-600">MCP tools &amp; x402 payment capability discovery.</p>
       </a>
+
+      <div class="rounded-2xl border border-amber-300 bg-amber-50/70 p-5 shadow-sm">
+        <div class="flex items-center justify-between gap-1">
+          <span class="font-mono text-xs font-bold text-amber-900">/api/v1/live-models</span>
+          <span class="rounded bg-amber-200 px-1.5 py-0.5 font-mono text-[10px] font-bold text-amber-950">x402 · $0.002</span>
+        </div>
+        <h2 class="mt-1.5 text-base font-extrabold text-slate-900">Live 400+ Models</h2>
+        <p class="mt-1.5 text-xs text-amber-950">
+          Real-time ranked cost matrix across 400+ live models. Paid autonomously in Base USDC via x402.
+        </p>
+      </div>
     </section>
 
     <!-- MCP + Curl Setup -->

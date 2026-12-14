@@ -14,6 +14,23 @@ export const GET: APIRoute = () => {
     llms_txt_url: `${base}/llms.txt`,
     llms_full_txt_url: `${base}/llms-full.txt`,
     pricing_json_url: `${base}/api/v1/pricing.json`,
+    x402_paid_endpoints: [
+      {
+        path: '/api/v1/live-models',
+        url: `${base}/api/v1/live-models`,
+        method: 'GET',
+        protocol: 'x402',
+        scheme: 'exact',
+        network: MONETIZATION.x402.network,
+        asset: 'USDC',
+        price_usd: MONETIZATION.x402.liveModelsPriceUsd,
+        pay_to: MONETIZATION.x402.payTo,
+        facilitator: MONETIZATION.x402.facilitatorUrl,
+        query_params: 'req, in, out, cache, limit, provider, includeFree',
+        description:
+          'Real-time ranked monthly cost estimate across 400+ live LLM models with long-context overrides.',
+      },
+    ],
     mcp_server: {
       transport: 'stdio',
       source_repo: 'https://github.com/eragonalcatraz2-cmd/stackcost/tree/main/packages/stackcost-mcp',

@@ -15,6 +15,7 @@ StackCost provides formula-verified 2026 cost benchmarks, interactive calculator
 
 ## Machine-Readable Endpoints (Zero Auth, Free for Agents)
 - [Full Pricing JSON API](${base}/api/v1/pricing.json): Single static JSON snapshot covering LLM APIs, Zapier/Make/n8n tiers, AI coding IDEs, Cloud GPUs, Payment MoRs, and Cloud VPS/DB rates.
+- [Live 400+ Model Benchmark (x402 Paid API — ${MONETIZATION.x402.liveModelsPriceUsd} USDC on Base)](${base}/api/v1/live-models?req=50000&in=2500&out=450&cache=70): Real-time ranked cost matrix across 400+ live LLM models via HTTP 402 (\`exact\`, \`${MONETIZATION.x402.network}\`, payTo \`${MONETIZATION.x402.payTo}\`, facilitator \`${MONETIZATION.x402.facilitatorUrl}\`).
 - [Agent Discovery Manifest](${base}/.well-known/agent.json): Capabilities, schemas, and citation metadata for automated agents.
 - [Full Markdown Knowledge Dump](${base}/llms-full.txt): Complete plain-text pricing tables, formulas, and comparison verdicts in one file.
 - [Local MCP Server Source](https://github.com/eragonalcatraz2-cmd/stackcost/tree/main/packages/stackcost-mcp): Stdio MCP server exposing \`estimate_llm_api_cost\`, \`compare_automation_tco\`, \`compare_mor_payment_fees\`, and \`gpu_vs_api_breakeven\`.

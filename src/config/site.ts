@@ -46,10 +46,24 @@ export const MONETIZATION = {
   cryptoSupport: {
     enabled: true,
     btcAddress: 'bc1qqzjtypcj4mf0j0yrmm4h2ekqm2a40e2uk9lg3a',
+    evmBaseAddress: '0xED261c7431667c91ef28C1320Ff97cF962689710',
     lightningAddress: '',
     usdtTrc20Address: '',
     sponsorEmail: 'eragonalcatraz2@gmail.com',
     monthlySponsorPriceUsd: 250,
+  },
+
+  /**
+   * 3b. x402 Machine-to-Machine USDC Micropayments on Base Mainnet (eip155:8453)
+   * Zero API key / zero KYC via PayAI Facilitator (`https://facilitator.payai.network`)
+   */
+  x402: {
+    enabled: true,
+    facilitatorUrl: 'https://facilitator.payai.network',
+    network: 'eip155:8453',
+    payTo: '0xED261c7431667c91ef28C1320Ff97cF962689710',
+    liveModelsPriceUsd: '$0.002',
+    endpointPath: '/api/v1/live-models',
   },
 
   /**

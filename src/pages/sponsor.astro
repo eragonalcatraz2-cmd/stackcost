@@ -64,6 +64,15 @@ import { SITE, MONETIZATION } from '../config/site';
             </code>
           </div>
 
+          {MONETIZATION.cryptoSupport.evmBaseAddress && (
+            <div class="rounded-xl border border-slate-800 bg-slate-900 p-3.5">
+              <div class="font-semibold text-slate-400">USDC / ETH (Base &amp; Ethereum EVM · x402 Enabled)</div>
+              <code id="evm-addr" class="mt-1 block break-all font-mono text-indigo-300">
+                {MONETIZATION.cryptoSupport.evmBaseAddress}
+              </code>
+            </div>
+          )}
+
           {MONETIZATION.cryptoSupport.lightningAddress && (
             <div class="rounded-xl border border-slate-800 bg-slate-900 p-3.5">
               <div class="font-semibold text-slate-400">Lightning Address</div>

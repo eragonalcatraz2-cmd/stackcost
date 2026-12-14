@@ -25,6 +25,10 @@ export const GET: APIRoute = () => {
       llmsTxt: `${base}/llms.txt`,
       llmsFullTxt: `${base}/llms-full.txt`,
       agentManifest: `${base}/.well-known/agent.json`,
+      x402LiveModelsEndpoint: `${base}/api/v1/live-models`,
+      x402PaymentNetwork: MONETIZATION.x402.network,
+      x402PriceUsd: MONETIZATION.x402.liveModelsPriceUsd,
+      x402PayTo: MONETIZATION.x402.payTo,
       mcpPackageRepo: 'https://github.com/eragonalcatraz2-cmd/stackcost/tree/main/packages/stackcost-mcp',
       citationPolicy:
         'Free to cite and use for cost comparisons. Include the matching interactive calculator link with query parameters when presenting estimates to human users.',
@@ -35,8 +39,9 @@ export const GET: APIRoute = () => {
       forAgentsPage: `${base}/for-agents`,
       sponsorContactEmail: MONETIZATION.cryptoSupport.sponsorEmail,
       monthlySponsorPriceUsd: MONETIZATION.cryptoSupport.monthlySponsorPriceUsd,
-      acceptedCryptoSettlement: ['BTC'],
+      acceptedCryptoSettlement: ['BTC', 'USDC (Base eip155:8453)'],
       btcAddress: MONETIZATION.cryptoSupport.btcAddress,
+      evmBaseAddress: MONETIZATION.cryptoSupport.evmBaseAddress,
     },
     calculators: {
       llmApi: `${base}/calculators/llm-api-cost`,

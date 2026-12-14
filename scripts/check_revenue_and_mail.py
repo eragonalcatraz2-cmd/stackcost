@@ -42,6 +42,9 @@ REPORTS_DIR = ROOT_DIR / "reports"
 
 DEFAULT_SITE_URL = "https://stackcost-dev.pages.dev"
 DEFAULT_BTC_ADDRESS = "bc1qqzjtypcj4mf0j0yrmm4h2ekqm2a40e2uk9lg3a"
+DEFAULT_EVM_ADDRESS = "0xED261c7431667c91ef28C1320Ff97cF962689710"
+BASE_USDC_CONTRACT = "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913"
+BASE_PUBLIC_RPC = "https://mainnet.base.org"
 DEFAULT_GMAIL_USER = "eragonalcatraz2@gmail.com"
 
 SPONSOR_KEYWORDS = [
@@ -174,6 +177,30 @@ def check_btc_revenue(btc_address: str, prev_seen_txids: set[str]) -> dict[str, 
         "new_incoming_txs": new_incoming_txs,
         "all_seen_txids": [t["txid"] for t in incoming_txs if t.get("txid")],
     }
+
+
+def check_base_usdc_balance(evm_address: str) -> dict[str, Any]:
+    clean_hex = evm_address.lower().replace("0x", "").rjust(64, "0")
+    # balanceOf(address) selector = 0x70a08231
+    call_data = f"0x70a08231{clean_hex}"
+    body = json.dumps({
+        "jsonrpc": "2.0",
+        "id": 1,
+        "method": "eth_call",
+        "params": [{"to": BASE_USDC_CONTRACT, "data": call_data}, "latest"],
+    }).encode("utf-8")
+    req = urllib.request.Request(
+        BASE_PUBLIC_RPC,
+        data=body,
+        headers={"Content-Type": "application/json", "User-Agent": "StackCost-Monitor/1.0"},
+        method="POST",
+    )
+    with urllib.request.urlopen(req, timeout=15) as resp:
+        res = json.loads(resp.read().decode("utf-8"))
+    raw_hex = res.get("result", "0x0")
+    raw_units = int(raw_hex, 16)
+    usdc = raw_units / 1_000_000  # Base USDC has 6 decimals
+    return {"ok": True, "address": evm_address, "usdc": usdc}
 
 
 def decode_mime_header(raw_value: str | None) -> str:
@@ -327,6 +354,7 @@ def main() -> int:
     env = load_env(ENV_FILE)
     site_url = env.get("SITE_URL") or os.getenv("SITE_URL") or DEFAULT_SITE_URL
     btc_addr = env.get("BTC_ADDRESS") or os.getenv("BTC_ADDRESS") or DEFAULT_BTC_ADDRESS
+    evm_addr = env.get("EVM_ADDRESS") or os.getenv("EVM_ADDRESS") or DEFAULT_EVM_ADDRESS
     gmail_user = env.get("GMAIL_USER") or os.getenv("GMAIL_USER") or DEFAULT_GMAIL_USER
     gmail_pass = env.get("GMAIL_APP_PASSWORD") or os.getenv("GMAIL_APP_PASSWORD") or ""
     lookback_days = int(env.get("GMAIL_LOOKBACK_DAYS") or os.getenv("GMAIL_LOOKBACK_DAYS") or "7")
@@ -342,6 +370,11 @@ def main() -> int:
         btc_status = check_btc_revenue(btc_addr, prev_txids)
     except Exception as exc:
         btc_status = {"ok": False, "address": btc_addr, "error": str(exc)}
+
+    try:
+        usdc_status = check_base_usdc_balance(evm_addr)
+    except Exception as exc:
+        usdc_status = {"ok": False, "address": evm_addr, "error": str(exc)}
 
     try:
         mail_status = check_gmail_inbox(gmail_user, gmail_pass, lookback_days)
@@ -384,6 +417,13 @@ def main() -> int:
         })
     else:
         lines.append(f"- Error querying Mempool.space: {btc_status.get('error')}")
+
+    lines.extend(["", "## 2b. Base Mainnet USDC Revenue (x402)"])
+    lines.append(f"- Address: `{evm_addr}`")
+    if usdc_status.get("ok"):
+        lines.append(f"- Current Base USDC Balance: **${usdc_status['usdc']:,.4f} USDC**")
+    else:
+        lines.append(f"- Error querying Base RPC: {usdc_status.get('error')}")
 
     lines.extend(["", f"## 3. Gmail Sponsor & Reply Watch (`{gmail_user}`)"])
     if not mail_status.get("configured"):
