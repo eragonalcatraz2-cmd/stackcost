@@ -1,11 +1,16 @@
-import { Hono } from 'hono';
-import { cors } from 'hono/cors';
-import { paymentMiddleware, x402ResourceServer } from '@x402/hono';
-import { HTTPFacilitatorClient } from '@x402/core/server';
-import { ExactEvmScheme } from '@x402/evm/exact/server';
+/**
+ * Cloudflare Pages Edge Function: /api/v1/live-models
+ * -------------------------------------------------
+ * Pure Web Standard x402 v2 payment-gated endpoint (zero Node polyfills, zero cold-start bloat).
+ * - Without PAYMENT-SIGNATURE: returns HTTP 402 + Base64 PAYMENT-REQUIRED header (Base Mainnet USDC $0.002).
+ * - With PAYMENT-SIGNATURE / X-PAYMENT: verifies via PayAI Facilitator, computes live 400+ model matrix
+ *   from OpenRouter public feed, settles on Base Mainnet, and returns HTTP 200 + PAYMENT-RESPONSE receipt.
+ */
 
 const PAY_TO_ADDRESS = '0xED261c7431667c91ef28C1320Ff97cF962689710';
 const BASE_MAINNET = 'eip155:8453';
+const BASE_USDC_ASSET = '0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913';
+const PRICE_ATOMIC_USDC = '2000'; // $0.002 USDC (6 decimals)
 const PAYAI_FACILITATOR_URL = 'https://facilitator.payai.network';
 const OPENROUTER_MODELS_URL = 'https://openrouter.ai/api/v1/models';
 
@@ -13,7 +18,6 @@ interface OpenRouterPricing {
   prompt?: string;
   completion?: string;
   input_cache_read?: string;
-  input_cache_write?: string;
   request?: string;
   overrides?: Array<{
     min_prompt_tokens?: number;
@@ -30,65 +34,152 @@ interface OpenRouterModel {
   pricing?: OpenRouterPricing;
 }
 
-const routeConfig = {
-  accepts: {
-    scheme: 'exact' as const,
-    price: '$0.002',
-    network: BASE_MAINNET as `${string}:${string}`,
+function toBase64Utf8(str: string): string {
+  const bytes = new TextEncoder().encode(str);
+  let binary = '';
+  for (let i = 0; i < bytes.length; i++) {
+    binary += String.fromCharCode(bytes[i]);
+  }
+  return btoa(binary);
+}
+
+function fromBase64Utf8(b64: string): string {
+  const binary = atob(b64);
+  const bytes = new Uint8Array(binary.length);
+  for (let i = 0; i < binary.length; i++) {
+    bytes[i] = binary.charCodeAt(i);
+  }
+  return new TextDecoder('utf-8').decode(bytes);
+}
+
+function corsHeaders(extra: Record<string, string> = {}): Record<string, string> {
+  return {
+    'Access-Control-Allow-Origin': '*',
+    'Access-Control-Allow-Methods': 'GET, OPTIONS',
+    'Access-Control-Allow-Headers': 'Content-Type, PAYMENT-SIGNATURE, X-PAYMENT',
+    'Access-Control-Expose-Headers': 'PAYMENT-REQUIRED, PAYMENT-RESPONSE, X-PAYMENT-RESPONSE',
+    'Content-Type': 'application/json; charset=utf-8',
+    ...extra,
+  };
+}
+
+function buildPaymentRequirements() {
+  return {
+    scheme: 'exact',
+    network: BASE_MAINNET,
+    amount: PRICE_ATOMIC_USDC,
+    asset: BASE_USDC_ASSET,
     payTo: PAY_TO_ADDRESS,
-  },
-  description:
-    'Live ranked cost matrix across 400+ LLM models (real-time prompt/completion/cache rates & monthly workload estimate).',
-  mimeType: 'application/json',
-};
-
-const facilitatorClient = new HTTPFacilitatorClient({ url: PAYAI_FACILITATOR_URL });
-const resourceServer = new x402ResourceServer(facilitatorClient).register(
-  BASE_MAINNET,
-  new ExactEvmScheme()
-);
-
-export const app = new Hono();
-
-app.use(
-  '*',
-  cors({
-    origin: '*',
-    exposeHeaders: ['PAYMENT-REQUIRED', 'PAYMENT-RESPONSE', 'X-PAYMENT-RESPONSE'],
-    allowHeaders: ['Content-Type', 'PAYMENT-SIGNATURE', 'X-PAYMENT'],
-  })
-);
-
-app.use(
-  '*',
-  paymentMiddleware(
-    {
-      'GET /api/v1/live-models': routeConfig,
-      'GET /api/v1/live-models/': routeConfig,
+    maxTimeoutSeconds: 300,
+    extra: {
+      name: 'USD Coin',
+      version: '2',
     },
-    resourceServer
-  )
-);
+  };
+}
 
-async function handleLiveModels(c: import('hono').Context) {
-  const reqCount = Math.max(1, Number(c.req.query('req') ?? 50_000));
-  const avgInput = Math.max(1, Number(c.req.query('in') ?? 2_500));
-  const avgOutput = Math.max(1, Number(c.req.query('out') ?? 450));
-  const cachePct = Math.max(0, Math.min(95, Number(c.req.query('cache') ?? 70)));
-  const limit = Math.max(5, Math.min(100, Number(c.req.query('limit') ?? 25)));
-  const includeFree = c.req.query('includeFree') === '1';
-  const providerQuery = (c.req.query('provider') ?? '').trim().toLowerCase();
+function make402Response(requestUrl: string, errorMessage = 'Payment required'): Response {
+  const paymentRequired = {
+    x402Version: 2,
+    error: errorMessage,
+    resource: {
+      url: requestUrl,
+      description:
+        'Live ranked cost matrix across 400+ LLM models (real-time prompt/completion/cache rates & monthly workload estimate).',
+      mimeType: 'application/json',
+    },
+    accepts: [buildPaymentRequirements()],
+  };
 
-  const res = await fetch(OPENROUTER_MODELS_URL, {
+  return new Response(JSON.stringify(paymentRequired, null, 2), {
+    status: 402,
+    headers: corsHeaders({
+      'PAYMENT-REQUIRED': toBase64Utf8(JSON.stringify(paymentRequired)),
+      'Cache-Control': 'no-store',
+    }),
+  });
+}
+
+export const onRequest = async (context: { request: Request }): Promise<Response> => {
+  const { request } = context;
+
+  if (request.method === 'OPTIONS') {
+    return new Response(null, { status: 204, headers: corsHeaders() });
+  }
+
+  if (request.method !== 'GET') {
+    return new Response(JSON.stringify({ error: 'Method Not Allowed' }), {
+      status: 405,
+      headers: corsHeaders(),
+    });
+  }
+
+  const paymentHeader = request.headers.get('payment-signature') || request.headers.get('x-payment');
+  if (!paymentHeader) {
+    return make402Response(request.url, 'Payment required');
+  }
+
+  // Decode and validate payment payload structure
+  let paymentPayload: Record<string, unknown>;
+  try {
+    paymentPayload = JSON.parse(fromBase64Utf8(paymentHeader.trim())) as Record<string, unknown>;
+  } catch {
+    return make402Response(request.url, 'Invalid base64 PAYMENT-SIGNATURE header');
+  }
+
+  const paymentRequirements = buildPaymentRequirements();
+  const x402Version = typeof paymentPayload.x402Version === 'number' ? paymentPayload.x402Version : 2;
+
+  // 1. Verify payment via PayAI Facilitator
+  let verifyData: { isValid?: boolean; invalidReason?: string; invalidMessage?: string };
+  try {
+    const verifyRes = await fetch(`${PAYAI_FACILITATOR_URL}/verify`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        x402Version,
+        paymentPayload,
+        paymentRequirements,
+      }),
+    });
+    verifyData = (await verifyRes.json()) as typeof verifyData;
+  } catch {
+    return new Response(JSON.stringify({ error: 'Payment facilitator unavailable' }), {
+      status: 502,
+      headers: corsHeaders(),
+    });
+  }
+
+  if (!verifyData?.isValid) {
+    return make402Response(
+      request.url,
+      verifyData?.invalidMessage || verifyData?.invalidReason || 'Payment verification failed'
+    );
+  }
+
+  // 2. Compute live ranked matrix from OpenRouter real-time catalog
+  const url = new URL(request.url);
+  const reqCount = Math.max(1, Number(url.searchParams.get('req') ?? 50_000));
+  const avgInput = Math.max(1, Number(url.searchParams.get('in') ?? 2_500));
+  const avgOutput = Math.max(1, Number(url.searchParams.get('out') ?? 450));
+  const cachePct = Math.max(0, Math.min(95, Number(url.searchParams.get('cache') ?? 70)));
+  const limit = Math.max(5, Math.min(100, Number(url.searchParams.get('limit') ?? 25)));
+  const includeFree = url.searchParams.get('includeFree') === '1';
+  const providerQuery = (url.searchParams.get('provider') ?? '').trim().toLowerCase();
+
+  const modelsRes = await fetch(OPENROUTER_MODELS_URL, {
     headers: { 'User-Agent': 'StackCost-x402-Edge/1.0 (+https://stackcost-dev.pages.dev)' },
   });
 
-  if (!res.ok) {
-    return c.json({ error: 'Upstream live model feed temporarily unavailable', status: res.status }, 502);
+  if (!modelsRes.ok) {
+    return new Response(
+      JSON.stringify({ error: 'Upstream live model feed temporarily unavailable', status: modelsRes.status }),
+      { status: 502, headers: corsHeaders() }
+    );
   }
 
-  const payload = (await res.json()) as { data?: OpenRouterModel[] };
-  const rawModels = payload.data ?? [];
+  const catalog = (await modelsRes.json()) as { data?: OpenRouterModel[] };
+  const rawModels = catalog.data ?? [];
 
   const totalInM = (reqCount * avgInput) / 1_000_000;
   const totalOutM = (reqCount * avgOutput) / 1_000_000;
@@ -108,7 +199,6 @@ async function handleLiveModels(c: import('hono').Context) {
         return null;
       }
 
-      // Apply long-context override if applicable
       if (Array.isArray(p.overrides)) {
         for (const ov of p.overrides) {
           if (ov.min_prompt_tokens && avgInput > ov.min_prompt_tokens) {
@@ -127,7 +217,11 @@ async function handleLiveModels(c: import('hono').Context) {
         return null;
       }
 
-      if (providerQuery && !m.id.toLowerCase().includes(providerQuery) && !m.name.toLowerCase().includes(providerQuery)) {
+      if (
+        providerQuery &&
+        !m.id.toLowerCase().includes(providerQuery) &&
+        !m.name.toLowerCase().includes(providerQuery)
+      ) {
         return null;
       }
 
@@ -150,7 +244,31 @@ async function handleLiveModels(c: import('hono').Context) {
     .filter((item): item is NonNullable<typeof item> => item !== null)
     .sort((a, b) => a.estimatedMonthlyUsd - b.estimatedMonthlyUsd);
 
-  return c.json({
+  // 3. Settle verified payment on Base Mainnet via PayAI Facilitator
+  let settleData: { success?: boolean; errorReason?: string; transaction?: string; network?: string };
+  try {
+    const settleRes = await fetch(`${PAYAI_FACILITATOR_URL}/settle`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        x402Version,
+        paymentPayload,
+        paymentRequirements,
+      }),
+    });
+    settleData = (await settleRes.json()) as typeof settleData;
+  } catch {
+    return new Response(JSON.stringify({ error: 'Settlement facilitator error' }), {
+      status: 502,
+      headers: corsHeaders(),
+    });
+  }
+
+  if (!settleData?.success) {
+    return make402Response(request.url, settleData?.errorReason || 'Payment settlement failed');
+  }
+
+  const responsePayload = {
     source: 'StackCost Live x402 Benchmark',
     settlement: {
       protocol: 'x402',
@@ -158,6 +276,7 @@ async function handleLiveModels(c: import('hono').Context) {
       asset: 'USDC',
       priceUsd: '$0.002',
       payTo: PAY_TO_ADDRESS,
+      transaction: settleData.transaction ?? null,
     },
     fetchedAt: new Date().toISOString(),
     totalLiveCatalogCount: rawModels.length,
@@ -169,12 +288,13 @@ async function handleLiveModels(c: import('hono').Context) {
       cacheHitRatePct: cachePct,
     },
     topModels: ranked.slice(0, limit),
+  };
+
+  return new Response(JSON.stringify(responsePayload, null, 2), {
+    status: 200,
+    headers: corsHeaders({
+      'PAYMENT-RESPONSE': toBase64Utf8(JSON.stringify(settleData)),
+      'Cache-Control': 'private, no-store',
+    }),
   });
-}
-
-app.get('/api/v1/live-models', handleLiveModels);
-app.get('/api/v1/live-models/', handleLiveModels);
-
-export const onRequest = (context: { request: Request; env: unknown }) => {
-  return app.fetch(context.request, context.env, context as unknown as import('hono').ExecutionContext);
 };
