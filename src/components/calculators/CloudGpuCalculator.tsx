@@ -1,6 +1,7 @@
 import React, { useMemo, useState, useEffect } from 'react';
 import { CLOUD_GPU_RATES } from '../../data/gpuPricing';
 import { AFFILIATES, getAffiliateUrl } from '../../config/affiliates';
+import { SITE } from '../../config/site';
 import { Check, Copy, Share2, Cpu, ArrowUpRight, Scale } from 'lucide-react';
 
 function fmtUsd(v: number): string {
@@ -100,7 +101,7 @@ export default function CloudGpuCalculator() {
             .map((p) => `| ${p.provider} | ${p.tierLabel} | $${p.hourlyUsd.toFixed(2)}/hr | ${fmtUsd(p.monthlyCost)} |`)
             .join('\n')}`
         : `### Self-Hosted GPU vs Managed LLM API Breakeven (StackCost · Dec 2026)\n- Volume: ${monthlyOutputTokensM}M output tokens/mo | API Rate: $${apiPricePer1MOutput}/1M | GPU: ${breakeven.gpu.provider} ${breakeven.gpu.gpuModel} ($${breakeven.gpu.hourlyUsd}/hr)\n- **Managed API Bill:** ${fmtUsd(breakeven.apiTotalMonthly)}/mo\n- **Self-Hosted (${breakeven.gpusNeeded} GPU 24/7):** ${fmtUsd(breakeven.selfHostTotalMonthly)}/mo ($${breakeven.effectiveSelfHostPer1M.toFixed(2)}/1M)\n- **Breakeven Volume:** ${breakeven.breakevenTokensM.toFixed(0)}M output tokens/mo`;
-    await navigator.clipboard.writeText(md + '\n\nCalculated via https://stackcost.pages.dev/calculators/cloud-gpu-cost');
+    await navigator.clipboard.writeText(md + `\n\nCalculated via ${SITE.url}/calculators/cloud-gpu-cost`);
     setCopiedMd(true);
     setTimeout(() => setCopiedMd(false), 2000);
   };

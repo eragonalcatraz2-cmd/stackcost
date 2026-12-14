@@ -5,6 +5,7 @@ import {
   type LlmModelPricing,
 } from '../../data/llmPricing';
 import { AFFILIATES, getAffiliateUrl } from '../../config/affiliates';
+import { SITE } from '../../config/site';
 import { Check, Copy, Share2, Sparkles, AlertTriangle, ArrowUpRight, RotateCcw } from 'lucide-react';
 
 interface CalculatedModel extends LlmModelPricing {
@@ -146,7 +147,7 @@ export default function LlmApiCalculator() {
           `| ${r.name} | ${r.provider} | ${r.tier} | ${formatUsd(r.monthlyCost)} | ${formatUsd(r.annualCost)} | $${r.effectivePer1MBlended.toFixed(3)} |`
       )
       .join('\n');
-    await navigator.clipboard.writeText(header + rows + '\n\nCalculated via https://stackcost.pages.dev/calculators/llm-api-cost');
+    await navigator.clipboard.writeText(header + rows + `\n\nCalculated via ${SITE.url}/calculators/llm-api-cost`);
     setCopiedMd(true);
     setTimeout(() => setCopiedMd(false), 2000);
   };

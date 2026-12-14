@@ -5,6 +5,7 @@ import {
   DATABASE_PLATFORMS,
 } from '../../data/saasInfraPricing';
 import { AFFILIATES, getAffiliateUrl } from '../../config/affiliates';
+import { SITE } from '../../config/site';
 import { Check, Copy, Share2, CreditCard, Server, AlertTriangle, ArrowUpRight } from 'lucide-react';
 
 function fmtUsd(v: number): string {
@@ -98,7 +99,7 @@ export default function SaasStackMorCalculator() {
 ${paymentResults.map((p) => `| ${p.name} | ${p.globalTaxIncluded ? 'Yes (MoR)' : 'No'} | ${fmtUsd(p.totalFee)} | ${p.effectiveRatePct.toFixed(2)}% | ${fmtUsd(p.annualFee)} |`).join('\n')}
 
 **Cheapest Infra Pair (${mau.toLocaleString()} MAU):** ${infraResults.hosts[0].name} (${fmtUsd(infraResults.hosts[0].monthlyUsd)}) + ${infraResults.dbs[0].name} (${fmtUsd(infraResults.dbs[0].monthlyUsd)})
-Calculated via https://stackcost.pages.dev/calculators/saas-infra-mor-fees`;
+Calculated via ${SITE.url}/calculators/saas-infra-mor-fees`;
     await navigator.clipboard.writeText(md);
     setCopiedMd(true);
     setTimeout(() => setCopiedMd(false), 2000);

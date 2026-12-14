@@ -5,7 +5,7 @@ import tailwindcss from '@tailwindcss/vite';
 
 export default defineConfig({
   // Update this to your final custom domain before deploying (e.g. https://stackcost.dev)
-  site: 'https://stackcost.pages.dev',
+  site: 'https://stackcost-dev.pages.dev',
   output: 'static',
   trailingSlash: 'never',
   integrations: [

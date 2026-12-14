@@ -12,6 +12,7 @@ import {
   type TierBracket,
 } from '../../data/automationPricing';
 import { AFFILIATES, getAffiliateUrl } from '../../config/affiliates';
+import { SITE } from '../../config/site';
 import { Check, Copy, Share2, Sparkles, ArrowUpRight, Server, Zap } from 'lucide-react';
 
 function lookupBracket(
@@ -177,7 +178,7 @@ export default function AutomationTcoCalculator() {
 ${calc.options.map((o) => `| ${o.name} | ${o.unitCount} | ${o.plan} | ${fmt(o.monthly)} | ${fmt(o.annual)} |`).join('\n')}
 
 **Annual Savings vs Zapier:** ${fmt(calc.annualSavingsVsZapier)}/year
-Calculated via https://stackcost.pages.dev/calculators/automation-tco`;
+Calculated via ${SITE.url}/calculators/automation-tco`;
     await navigator.clipboard.writeText(md);
     setCopiedMd(true);
     setTimeout(() => setCopiedMd(false), 2000);

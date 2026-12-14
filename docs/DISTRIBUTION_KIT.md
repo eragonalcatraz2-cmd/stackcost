@@ -1,6 +1,6 @@
 # StackCost English Launch & Distribution Kit
 
-> Replace `https://stackcost.pages.dev` with your live custom domain before posting.
+> Replace `https://stackcost-dev.pages.dev` with your live custom domain before posting.
 > Every post below is written in a **value-first, zero-hype, engineering-native tone** specifically crafted to pass strict moderator rules on Hacker News, Reddit, and Dev.to while driving high-intent traffic and organic backlinks.
 
 ---
@@ -11,7 +11,7 @@
 `Show HN: StackCost – Interactive 2026 cost calculators for LLM APIs, n8n, GPUs, MoRs`
 
 **URL:**
-`https://stackcost.pages.dev`
+`https://stackcost-dev.pages.dev`
 
 **Top-level Founder Comment (post immediately after submitting):**
 > Hey HN, I got tired of seeing AI and SaaS pricing pages hide the real unit economics behind "$0.10/1M" or "$12/mo" starter headlines, so I built a zero-login, client-side calculator suite with verified Dec 2026 rates.
@@ -42,7 +42,7 @@
 >
 > I put all of the December 2026 tier brackets into a free static calculator where you can adjust runs, steps, seats, and even add a monthly DevOps maintenance cost slider to get an honest TCO number (and export a Markdown table for clients):
 >
-> https://stackcost.pages.dev/calculators/automation-tco?runs=15000&steps=10&seats=3
+> https://stackcost-dev.pages.dev/calculators/automation-tco?runs=15000&steps=10&seats=3
 >
 > Curious what monthly execution threshold made everyone here switch from n8n Cloud to self-hosting? For most setups I benchmarked, staying on Cloud Starter (€20) under 2.5K runs makes total sense, while self-hosting pays off fast once you pass 10K runs.
 
@@ -65,7 +65,7 @@
 > - **Stripe Managed Payments**: ~$811/mo (~8.11% eff.) -> **~$2,500–$3,400/yr more** than Creem/Polar Pro on $10K MRR.
 >
 > Built a free no-login calculator so you can plug in your exact AOV (fixed $0.50 fees destroy $9 plans!) and non-US buyer ratio:
-> https://stackcost.pages.dev/calculators/saas-infra-mor-fees?gmv=10000&aov=29
+> https://stackcost-dev.pages.dev/calculators/saas-infra-mor-fees?gmv=10000&aov=29
 >
 > Which MoR are you migrating to before March 2027?
 
@@ -86,18 +86,18 @@
 > - Also: **Modal Serverless H100 ($3.95/hr active)** beats dedicated 24/7 H100 whenever active duty cycle stays under ~55%.
 >
 > Made a live two-tab calculator (Provider Benchmark + GPU-vs-API Breakeven) if anyone wants to tweak utilization % or swap RTX 4090 / A100 / H100:
-> https://stackcost.pages.dev/calculators/cloud-gpu-cost?tab=breakeven&tok=220
+> https://stackcost-dev.pages.dev/calculators/cloud-gpu-cost?tab=breakeven&tok=220
 
 ---
 
 ## 5. X / Twitter Launch Thread (6 Tweets)
 
 - **Tweet 1:** Most devs lose $2,000–$15,000/yr to hidden SaaS & AI pricing mechanics—not bad code. I audited verified Dec 2026 pricing across OpenAI, Claude, Gemini, DeepSeek, Zapier, Make, n8n, RunPod, Modal, Polar & Creem and built 5 free interactive calculators. Here are the 4 biggest traps I found 🧵👇
-- **Tweet 2 (LLMs):** Trap #1: Reasoning tokens & >272K cliffs. On GPT-6, crossing 272K input tokens triggers 2x input / 1.5x output multipliers, and thinking tokens bill at the 5x output rate. Meanwhile fixing a timestamp at line 1 of your system prompt unlocks 90–95% cache savings. Calculator: https://stackcost.pages.dev/calculators/llm-api-cost
-- **Tweet 3 (Automation):** Trap #2: Per-step billing on AI agents. 15K runs/mo × 10 steps costs ~$740+/mo on Zapier, ~$129–$390 on Make, ~€145 on n8n Cloud, or $6.50–$24/mo self-hosting n8n on VPS. Run your exact step count: https://stackcost.pages.dev/calculators/automation-tco
-- **Tweet 4 (Payments):** Trap #3: Blindly auto-migrating off Lemon Squeezy (sunsetting Mar 2027) onto Stripe Managed Payments (6.4% + $0.30). Switching to Creem (3.9%+$0.40) or Polar Pro ($20 + 3.8%+$0.40) saves $2.5K–$3.4K/yr at $10K MRR. Check your AOV take rate: https://stackcost.pages.dev/calculators/saas-infra-mor-fees
-- **Tweet 5 (GPUs):** Trap #4: Assuming self-hosting an H100 beats APIs at small scale. At realistic 35% diurnal utilization, a 24/7 RunPod Secure H100 (~$2,183/mo) needs ~218M output tokens/mo to beat $10/1M APIs—and Modal scale-to-zero beats dedicated whenever duty cycle is <55%. Math: https://stackcost.pages.dev/calculators/cloud-gpu-cost
-- **Tweet 6 (CTA):** All 5 calculators are 100% free, zero login, shareable via URL, and export Markdown tables for Slack/GitHub RFCs. Bookmark StackCost before your next infra or renewal review: https://stackcost.pages.dev
+- **Tweet 2 (LLMs):** Trap #1: Reasoning tokens & >272K cliffs. On GPT-6, crossing 272K input tokens triggers 2x input / 1.5x output multipliers, and thinking tokens bill at the 5x output rate. Meanwhile fixing a timestamp at line 1 of your system prompt unlocks 90–95% cache savings. Calculator: https://stackcost-dev.pages.dev/calculators/llm-api-cost
+- **Tweet 3 (Automation):** Trap #2: Per-step billing on AI agents. 15K runs/mo × 10 steps costs ~$740+/mo on Zapier, ~$129–$390 on Make, ~€145 on n8n Cloud, or $6.50–$24/mo self-hosting n8n on VPS. Run your exact step count: https://stackcost-dev.pages.dev/calculators/automation-tco
+- **Tweet 4 (Payments):** Trap #3: Blindly auto-migrating off Lemon Squeezy (sunsetting Mar 2027) onto Stripe Managed Payments (6.4% + $0.30). Switching to Creem (3.9%+$0.40) or Polar Pro ($20 + 3.8%+$0.40) saves $2.5K–$3.4K/yr at $10K MRR. Check your AOV take rate: https://stackcost-dev.pages.dev/calculators/saas-infra-mor-fees
+- **Tweet 5 (GPUs):** Trap #4: Assuming self-hosting an H100 beats APIs at small scale. At realistic 35% diurnal utilization, a 24/7 RunPod Secure H100 (~$2,183/mo) needs ~218M output tokens/mo to beat $10/1M APIs—and Modal scale-to-zero beats dedicated whenever duty cycle is <55%. Math: https://stackcost-dev.pages.dev/calculators/cloud-gpu-cost
+- **Tweet 6 (CTA):** All 5 calculators are 100% free, zero login, shareable via URL, and export Markdown tables for Slack/GitHub RFCs. Bookmark StackCost before your next infra or renewal review: https://stackcost-dev.pages.dev
 
 ---
 

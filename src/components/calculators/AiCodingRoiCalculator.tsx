@@ -1,6 +1,7 @@
 import React, { useMemo, useState, useEffect } from 'react';
 import { CODING_TOOL_TIERS } from '../../data/codingToolsPricing';
 import { AFFILIATES, getAffiliateUrl } from '../../config/affiliates';
+import { SITE } from '../../config/site';
 import { Check, Copy, Share2, TrendingUp, AlertCircle, ArrowUpRight } from 'lucide-react';
 
 function fmtUsd(n: number): string {
@@ -81,7 +82,7 @@ export default function AiCodingRoiCalculator() {
 |---|---:|---:|---:|---:|
 ${rows.map((r) => `| ${r.tool} ${r.planName} | $${r.effectiveSeatCost.toFixed(0)} | ${fmtUsd(r.annualTeamCost)} | ${Math.round(r.breakevenMinutesPerMonth)} min/mo | ${r.roiMultiple.toFixed(1)}x |`).join('\n')}
 
-Calculated via https://stackcost.pages.dev/calculators/ai-coding-roi`;
+Calculated via ${SITE.url}/calculators/ai-coding-roi`;
     await navigator.clipboard.writeText(md);
     setCopiedMd(true);
     setTimeout(() => setCopiedMd(false), 2000);

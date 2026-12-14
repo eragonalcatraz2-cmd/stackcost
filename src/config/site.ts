@@ -10,7 +10,7 @@ export const SITE = {
   tagline: 'Developer AI & SaaS Cost Calculators and Pricing Benchmarks',
   description:
     'Independent interactive cost calculators and verified 2026 pricing benchmarks for LLM APIs, workflow automation (Zapier, Make, n8n), AI coding IDEs, cloud GPUs, and SaaS payment fees.',
-  url: 'https://stackcost.pages.dev',
+  url: 'https://stackcost-dev.pages.dev',
   email: 'hello@stackcost.dev',
   twitterHandle: '@stackcost_dev',
   lastVerifiedDate: 'December 2026',
