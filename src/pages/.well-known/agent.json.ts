@@ -28,7 +28,7 @@ export const GET: APIRoute = () => {
       type: 'none',
       note: 'Read-only pricing datasets and calculators require zero authentication or API keys.',
     },
-    sponsorship_and_custom_audits: {
+    sponsorship: {
       sponsor_url: `${base}/sponsor`,
       for_agents_url: `${base}/for-agents`,
       contact_email: MONETIZATION.cryptoSupport.sponsorEmail,

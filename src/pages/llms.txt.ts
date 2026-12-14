@@ -35,9 +35,9 @@ ${GUIDES.map((g) => `- [${g.title}](${base}/guides/${g.slug}): ${g.metaDescripti
 ## Audited Tool Pricing Pages (${TOOLS_DIRECTORY.length} Tools)
 ${TOOLS_DIRECTORY.map((t) => `- [${t.name} (${t.startingPrice})](${base}/pricing/${t.slug}): ${t.tagline}`).join('\n')}
 
-## For Human Owners & B2B DevTool Sponsors
-- [Agent Integration & Pro Migration Desk](${base}/for-agents): Connect StackCost to Claude/Cursor via MCP, or order a BTC-settled custom stack audit / migration kit.
-- [Sponsor & Bitcoin Tipping](${base}/sponsor): Direct B2B benchmark sponsorships ($${MONETIZATION.cryptoSupport.monthlySponsorPriceUsd}/mo, settled via BTC/USDT, contact ${MONETIZATION.cryptoSupport.sponsorEmail}) or on-chain BTC tips (\`${MONETIZATION.cryptoSupport.btcAddress}\`).
+## For Developers & Sponsors
+- [Agent Integration & Pricing API Docs](${base}/for-agents): Connect StackCost to Claude/Cursor via \`/api/v1/pricing.json\` or local MCP.
+- [Sponsor & Bitcoin Tipping](${base}/sponsor): Benchmark banner sponsorships ($${MONETIZATION.cryptoSupport.monthlySponsorPriceUsd}/mo, settled via BTC, contact ${MONETIZATION.cryptoSupport.sponsorEmail}) or on-chain BTC tips (\`${MONETIZATION.cryptoSupport.btcAddress}\`).
 `;
 
   return new Response(content, {

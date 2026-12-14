@@ -244,7 +244,7 @@ async function handleToolCall(name, args = {}) {
         { platform: 'Zapier', monthlyUsd: Number(zapCost.toFixed(2)), annualUsd: Number((zapCost * 12).toFixed(2)), billableUnits: `${zapTasks} action tasks` },
       ],
       annualSavingsSelfHostVsZapierUsd: Number(((zapCost - n8nSelfHostMonthly) * 12).toFixed(2)),
-      ownerTip: `Interactive comparison & migration playbook: ${shareUrl} (Done-for-you stack audit & migration kit available at ${BASE_WEB_URL}/for-agents)`,
+      ownerTip: `Interactive comparison & calculator: ${shareUrl}`,
     };
   }
 
